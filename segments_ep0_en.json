@@ -1,0 +1,376 @@
+{
+ "verbs": {
+  "拧松螺栓/螺丝": "Loosen fastener",
+  "拧紧螺栓/螺丝": "Tighten fastener",
+  "拆卸卡扣/卡子": "Release clip",
+  "拔插接头/线束": "Unplug/plug connector",
+  "撬开": "Pry",
+  "取下部件": "Remove part",
+  "搬运部件": "Move part",
+  "放置部件": "Place part",
+  "拿取工具": "Pick up tool",
+  "放下/更换工具": "Put down/swap tool",
+  "检查/查看": "Inspect",
+  "清洁": "Clean",
+  "走动/调整位置": "Reposition",
+  "无操作/等待": "Idle",
+  "其他": "Other"
+ },
+ "hands": {
+  "左手": "Left",
+  "右手": "Right",
+  "双手": "Both",
+  "无": "None",
+  "左手（右手持螺丝刀）": "Left (right hand holding screwdriver)"
+ },
+ "confidence": {
+  "高": "High",
+  "中": "Medium",
+  "低": "Low"
+ },
+ "meta_method_en": "One AI agent segmented the video second by second and wrote the labels; a second AI agent reviewed them independently (viewing the images itself and checking sampled raw frames). No human review",
+ "segments": {
+  "1": {
+   "label": "Handle a small hanging part with both hands at the front wheel (possibly near the brake caliper)",
+   "object": "Uncertain (possibly brake caliper)",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "2": {
+   "label": "Walk to the socket toolbox on the floor and pick up a tool",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "3": {
+   "label": "Return under the car holding a tool; right hand briefly reaches toward the inside of the wheel",
+   "object": "Uncertain",
+   "tool": "Uncertain",
+   "review_note": ""
+  },
+  "4": {
+   "label": "Press buttons on the lift post control box to raise/lower the car while watching it",
+   "object": "Lift control box",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "5": {
+   "label": "Walk to the front end and assemble and test-fit ratchet, extension and socket under the front",
+   "object": "Ratchet/extension",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "6": {
+   "label": "Select and swap sockets and ratchet at the socket toolbox",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "7": {
+   "label": "Return under the front end carrying ratchet and extension",
+   "object": "None",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "8": {
+   "label": "Loosen bolts at the crossmember on one side under the front end with ratchet and extension (first a horizontal one, then a vertical one from 01:39)",
+   "object": "Bolts at crossmember under front end (one side, at least 2)",
+   "tool": "Ratchet + extension",
+   "review_note": "Label says one bolt, but raw frames show the extension inserted horizontally into the crossmember at 01:17-01:38, then from 01:39 inserted vertically upward at another spot; at 01:41 the left hand pinches a removed small part, so there are at least 2 fasteners"
+  },
+  "9": {
+   "label": "Move to the other side of the front end",
+   "object": "None",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "10": {
+   "label": "Remove a vertical bolt on the other side under the front end with ratchet and extension, finishing by hand",
+   "object": "Bolt somewhere under front end (other side)",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "11": {
+   "label": "Move with tools to another spot at the lower corner of the front end",
+   "object": "None",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "12": {
+   "label": "Loosen a horizontal bolt at the lower front corner (near the lift arm) with ratchet and extension; after removing the tool, take out the bolt with left hand",
+   "object": "Bolt somewhere at lower front corner",
+   "tool": "Ratchet + extension",
+   "review_note": "02:41-02:44 is not \"removing the bolt by hand\". Raw frame 02:42: right hand holds a two-jawed tool (looks like pliers), with a brown handle visible nearby, working near a connector attached to a wiring harness at the lower corner of the front end; 02:43-02:44 the hand reaches into that connector. This is a separate action and should be split out; the bolt removal happens at 02:40: left hand at the bolt hole, right hand holding the extension"
+  },
+  "13": {
+   "label": "Work near a wiring harness connector at the lower front corner with a pliers-like tool in right hand; unclear whether unplugging the connector or prying a clip",
+   "object": "Near wiring harness connector at lower front corner (uncertain)",
+   "tool": "Possibly pliers",
+   "review_note": "02:41-02:44 is not \"removing the bolt by hand\". Raw frame 02:42: right hand holds a two-jawed tool (looks like pliers), with a brown handle visible nearby, working near a connector attached to a wiring harness at the lower corner of the front end; 02:43-02:44 the hand reaches into that connector. This is a separate action and should be split out; the bolt removal happens at 02:40: left hand at the bolt hole, right hand holding the extension"
+  },
+  "14": {
+   "label": "Loosen a vertical bolt under the front end with ratchet and long extension",
+   "object": "Bolt somewhere under front end",
+   "tool": "Ratchet + long extension",
+   "review_note": ""
+  },
+  "15": {
+   "label": "Loosen another bolt at the lower front corner with ratchet and long extension",
+   "object": "Bolt somewhere at lower front corner",
+   "tool": "Ratchet + long extension",
+   "review_note": ""
+  },
+  "16": {
+   "label": "Walk toward the workbench carrying removed bolts and tools",
+   "object": "Bolts",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "17": {
+   "label": "Put down the removed bolts and other small parts at the workbench",
+   "object": "Bolts",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "18": {
+   "label": "Return to the front of the car and inspect the front end; hand briefly touches the side of the radiator carrier",
+   "object": "Front end/radiator carrier",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "19": {
+   "label": "Loosen a bolt on the side of the front end (below the headlight) with ratchet and extension",
+   "object": "Bolt somewhere on side of front end",
+   "tool": "Ratchet + extension",
+   "review_note": ""
+  },
+  "20": {
+   "label": "Put ratchet and extension back in the toolbox",
+   "object": "Ratchet/extension",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "21": {
+   "label": "Grab the radiator carrier (front module with radiator and fan) with both hands and pull it out of the front end",
+   "object": "Radiator carrier assembly (incl. radiator/fan)",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "22": {
+   "label": "Place items at the workbench",
+   "object": "Uncertain",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "23": {
+   "label": "Walk back, lift the radiator carrier assembly and carry it to an open spot on the floor",
+   "object": "Radiator carrier assembly",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "24": {
+   "label": "Pick up a rag from the floor and move/wipe with it",
+   "object": "Rag",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "25": {
+   "label": "Grab both sides of the frame and flip the radiator carrier assembly (fan side down, front side up), laying it flat on the floor",
+   "object": "Radiator carrier assembly",
+   "tool": "Bare hands",
+   "review_note": "Outcome was described wrong: the frame was not \"stood up and leaned\". Raw frames 05:06 and 05:09.5 show it lying flat, front side (bumper beam/condenser side) up and fan side down; it is only briefly upright mid-flip at 05:02-05:03. At 04:37-04:49 both hands just hold the sides and lower corners and the frame barely moves; this is prep for the flip and is acceptable to merge into this segment"
+  },
+  "26": {
+   "label": "Select sockets, wrenches and other tools at the socket toolbox",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "27": {
+   "label": "Crouch at the flat-lying carrier assembly with a small wrench and line up",
+   "object": "Radiator carrier assembly",
+   "tool": "Small box-end wrench",
+   "review_note": "The frame is lying flat on the floor, not \"standing\" (raw frames 05:46.5, 05:51)"
+  },
+  "28": {
+   "label": "Loosen bolts joining the radiator's lower edge to the carrier with a small box-end wrench (at least 2)",
+   "object": "Radiator-to-carrier bolts",
+   "tool": "Small box-end wrench",
+   "review_note": ""
+  },
+  "29": {
+   "label": "Flip the radiator carrier assembly and lay it flat",
+   "object": "Radiator carrier assembly",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "30": {
+   "label": "Work on bolts along the lower edge of the flat carrier and next to the fan with a small wrench",
+   "object": "Bolt somewhere on lower edge of radiator carrier",
+   "tool": "Small box-end wrench",
+   "review_note": ""
+  },
+  "31": {
+   "label": "Lift the carrier and turn bolts on its back side with a tool",
+   "object": "Bolt somewhere on back of radiator carrier",
+   "tool": "Uncertain (red-handled tool)",
+   "review_note": ""
+  },
+  "32": {
+   "label": "Turn a bolt in the middle of the carrier's lower edge with a small wrench",
+   "object": "Bolt at middle of radiator carrier lower edge",
+   "tool": "Small box-end wrench",
+   "review_note": ""
+  },
+  "33": {
+   "label": "Flip the radiator carrier assembly (front side up) and lay it flat",
+   "object": "Radiator carrier assembly",
+   "tool": "Bare hands",
+   "review_note": "The frame was not \"upright\". Raw frames 07:13.5, 07:14.5, 07:40, 07:42 show it lying flat on the floor, front side up and fan side down"
+  },
+  "34": {
+   "label": "Return to the toolbox to select and swap tools (took a long-shaft screwdriver)",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "35": {
+   "label": "Return with screwdriver and crouch at the flat-lying carrier assembly",
+   "object": "None",
+   "tool": "Screwdriver",
+   "review_note": "The frame is lying flat, not \"standing\" (raw frames 07:40, 07:42)"
+  },
+  "36": {
+   "label": "Remove the screw joining the radiator's lower right side to the carrier with screwdriver",
+   "object": "Radiator-to-carrier screw (lower right)",
+   "tool": "Screwdriver",
+   "review_note": ""
+  },
+  "37": {
+   "label": "Move to the radiator's lower left side and remove the joining screw with screwdriver and by hand",
+   "object": "Radiator-to-carrier screw (lower left)",
+   "tool": "Screwdriver",
+   "review_note": ""
+  },
+  "38": {
+   "label": "Press on the carrier's upper crossmember and the radiator with both hands, possibly prying the joint apart",
+   "object": "Radiator carrier/radiator joint",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "39": {
+   "label": "First work the carrier's lower edge with ratchet and extension, then stand the carrier up and separate the radiator from it",
+   "object": "Radiator",
+   "tool": "Ratchet + extension, screwdriver",
+   "review_note": "Tool \"bare hands\" is wrong: at raw frame 08:37 the right hand holds ratchet and extension working the carrier's lower edge; at 08:38.5 and 08:44.5 the right hand holds the long-shaft screwdriver, with the ratchet on the floor"
+  },
+  "40": {
+   "label": "Drag the empty radiator carrier next to the bumper on the floor",
+   "object": "Radiator carrier",
+   "tool": "Bare hands",
+   "review_note": "The left hand drags the carrier; the right hand holds the screwdriver throughout (raw frames 08:52, 08:55)"
+  },
+  "41": {
+   "label": "Pick up tools from the floor, put them back in the toolbox and tidy up",
+   "object": "Tools",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "42": {
+   "label": "Pick up the radiator (with fan), look it over and carry it to an open spot beside the car",
+   "object": "Radiator (with fan)",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "43": {
+   "label": "Bring a red plastic bucket and set it next to the radiator",
+   "object": "Red plastic bucket",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "44": {
+   "label": "Open the red bucket's lid and wipe with a rag",
+   "object": "Red plastic bucket/rag",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "45": {
+   "label": "Lift and tilt the radiator over the red bucket, possibly draining leftover coolant",
+   "object": "Radiator",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "46": {
+   "label": "Set down the radiator, close the red bucket and move it aside",
+   "object": "Red plastic bucket",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "47": {
+   "label": "Walk back to the radiator",
+   "object": "None",
+   "tool": "None",
+   "review_note": ""
+  },
+  "48": {
+   "label": "Carry the radiator (with fan) to the toolbox, flip it and lean it on the floor",
+   "object": "Radiator (with fan)",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "49": {
+   "label": "Select tools in the toolbox",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "50": {
+   "label": "Hold the radiator and inspect the mounting points on the fan shroud",
+   "object": "Radiator fan shroud",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "51": {
+   "label": "Return to the toolbox to get a tool",
+   "object": "Socket toolbox",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "52": {
+   "label": "Turn the fan shroud screw at the radiator's upper right corner with a tool",
+   "object": "Fan shroud screw (upper right)",
+   "tool": "Uncertain",
+   "review_note": ""
+  },
+  "53": {
+   "label": "Swap sockets at the toolbox and assemble a socket driver",
+   "object": "Socket/driver",
+   "tool": "Bare hands",
+   "review_note": ""
+  },
+  "54": {
+   "label": "Remove screws along the fan shroud edge with socket driver, flipping the radiator along the way",
+   "object": "Fan shroud screws",
+   "tool": "Socket driver (screwdriver-style)",
+   "review_note": ""
+  },
+  "55": {
+   "label": "With the radiator standing on edge, remove the fan shroud side screws one by one with socket driver",
+   "object": "Fan shroud screws (side)",
+   "tool": "Socket driver (screwdriver-style)",
+   "review_note": ""
+  },
+  "56": {
+   "label": "Handle small parts on top of the radiator with both hands (possibly taking out screws or changing bits)",
+   "object": "Uncertain",
+   "tool": "Uncertain",
+   "review_note": ""
+  },
+  "57": {
+   "label": "Remove screws on the fan motor and fan shroud with socket driver, flipping the radiator several times",
+   "object": "Radiator fan/fan shroud screws",
+   "tool": "Socket driver (screwdriver-style)",
+   "review_note": "Evidence says \"right hand turning the driver at the fan center\", but at raw frame 12:08 the hand holding the driver enters from the left of the frame, so it should be the left hand; the right hand steadies the shroud on the right. At 11:55-12:03 on the side it is also the left hand holding the driver. The hands field \"both\" is correct; only the evidence needs fixing"
+  }
+ }
+}
