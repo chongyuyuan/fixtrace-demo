@@ -592,13 +592,6 @@ figure{margin:0}
   </div>
 </section>
 
-<section class="band" id="quality" style="background:var(--card)">
-  <div class="in">
-    <h2 id="qTitle">3D 精度：毫米级的深度分辨率，前提是两个镜头都看得到手</h2>
-    <div class="figs" id="figs"></div>
-    <ul class="notes" id="qnotes"></ul>
-  </div>
-</section>
 
 <section class="band" id="next">
   <div class="in">
@@ -625,7 +618,7 @@ figure{margin:0}
   <div class="in">
     <div class="cols">
       <div><a class="wm" style="color:var(--ink)" href="#top" aria-label="Fixtrace 修迹"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75Z" fill="none" stroke="#0E1014" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.4 18.6A6 6 0 1 1 16 22" fill="none" stroke="#00E08A" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.3" fill="#00E08A"/><circle cx="16" cy="16" r="1.5" fill="#0E1014"/></svg><span class="wt"><b>Fixtrace</b><small>修迹</small></span></a><p style="margin-top:10px">汽修现场的多模态数据。</p></div>
-      <div><b>产品</b><a href="#kit">硬件</a><a href="#pipeline">数据链</a><a href="#bundle">数据包</a><a href="#quality">精度</a></div>
+      <div><b>产品</b><a href="#kit">硬件</a><a href="#pipeline">数据链</a><a href="#bundle">数据包</a></div>
       <div><b>Demo</b><a href="#demo">3D 手部轨迹</a><a href="#ai">AI 处理</a><a href="#segments">动作分段</a><a href="#next">下一步</a></div>
       <div><b>公司</b><a href="#loop">商业闭环</a><a href="#why">为什么是机修</a><a href="#buyers">谁需要</a><a href="#contact">联系</a></div>
     </div>
@@ -1206,6 +1199,7 @@ function fillNotes(s) {
   ];
 }
 function renderQuality() {
+  if (!$("figs")) return;
   const s = D.meta.stats, F = 0.5 * D.meta.rect[0] / Math.tan(50 * Math.PI / 180), B = s.baseline_m, z = s.wrist_dist_m ? s.wrist_dist_m[1] : 0.45;
   const dz = z * z / (F * B) * 1000;
   $("figs").innerHTML = [
