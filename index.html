@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230E1014%22/%3E%3Cpath%20d%3D%22M16%203.5%2026.8%209.75v12.5L16%2028.5%205.2%2022.25V9.75Z%22%20fill%3D%22none%22%20stroke%3D%22%23F7F7F4%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M10.4%2018.6A6%206%200%201%201%2016%2022%22%20fill%3D%22none%22%20stroke%3D%22%2300E08A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2222%22%20r%3D%222.3%22%20fill%3D%22%2300E08A%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23F7F7F4%22/%3E%3C/svg%3E">
 <title>修迹 Fixtrace · 汽修现场的多模态数据</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +37,7 @@ button{font:inherit;cursor:pointer}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1240px;margin:-12px auto 32px;padding:0 0 16px;border-bottom:1px solid var(--k3)}
 nav b{font-size:16px}nav b i{font-style:normal;color:var(--acc)}
 nav .links{display:flex;gap:2px;flex-wrap:wrap}
-nav .links a{text-decoration:none;color:#A9AFBC;font-size:13px;padding:10px}
+nav .links a{text-decoration:none;color:#A9AFBC;font-size:14.5px;font-weight:500;padding:10px 14px;position:relative}nav .links a.on{color:#fff}nav .links a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--acc)}
 nav .links a:hover{color:#fff}
 .hero h1{font-size:clamp(28px,3.8vw,42px);max-width:20em;margin-top:10px}
 
@@ -139,7 +140,7 @@ footer p{margin:4px 0;max-width:70em}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:grayscale(.35)}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,20,.55) 0%,rgba(14,16,20,.15) 40%,rgba(14,16,20,.92) 100%)}
 .cover>*{position:relative;z-index:1}
-.cover nav{width:100%;margin-top:0}
+.cover nav{width:100%;margin-top:0;padding:4px 0 18px}.navfix{position:fixed;left:0;right:0;top:0;z-index:50;color:#F7F7F4;background:rgba(14,16,20,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-100%);transition:transform .25s}.navfix.show{transform:none}footer .wm,footer a.wm{display:inline-flex!important;align-items:center;gap:11px}footer .wm b{font-size:22px!important}footer .wm small{font-size:13px!important}.navfix nav{margin:0 auto;border:0;padding:12px 24px;max-width:1288px}.navfix .wm .mk{width:28px;height:28px}.navfix .wm b{font-size:18px}.navbtn{padding:10px 20px!important;font-size:14px!important;font-weight:600;background:var(--acc)!important;color:#0E1014!important;border-color:var(--acc)!important}
 .cover .body{margin:auto auto 0;max-width:1240px;width:100%;padding-bottom:8px}
 .cover h1{font-size:clamp(40px,6.4vw,84px);line-height:1.04;letter-spacing:-.02em;max-width:12em;margin-top:14px}
 .cover h1 em{font-style:normal;color:var(--acc)}
@@ -153,7 +154,7 @@ footer p{margin:4px 0;max-width:70em}
 .lang button{background:none;border:0;color:#C9CED8;font-size:12px;font-weight:600;padding:7px 11px;min-height:34px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--k)}
 .cover .src{font-size:11px;color:#8A90A0;margin-top:28px}
-.wm{font-size:17px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:inherit}.wm i{font-style:normal;color:var(--acc)}.wm small{font-size:12px;font-weight:500;color:#8A90A0;margin-left:8px}
+.wm{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:inherit}.wm .mk{width:34px;height:34px;flex:none}.wm .wt{display:flex;align-items:baseline;gap:10px}.wm b{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1}.wm small{font-size:13px;font-weight:600;letter-spacing:.18em;color:#8A90A0;padding-left:10px;border-left:1px solid rgba(138,144,160,.45);line-height:1}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--k3);margin-top:44px}
 .stats>div{padding:18px 18px 0 0}
 .stats b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.01em}
@@ -185,6 +186,8 @@ footer .cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,
 footer .cols b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
 footer .cols a{display:block;text-decoration:none;color:var(--mut);padding:3px 0}
 footer .cols a:hover{color:var(--ink)}
+footer .cols a.wm{display:inline-flex;padding:0;color:var(--ink)}footer .cols .wm b{display:inline;margin:0;font-size:22px;color:inherit}footer .cols .wm .wt{display:flex}
+html{scroll-padding-top:76px}
 footer .fine{border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:1000px){.split,.cards4{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -312,15 +315,16 @@ figure{margin:0}
 </style>
 </head>
 <body>
+<div class="navfix" aria-hidden="true"></div>
 
 <section class="band cover" id="top">
   <img class="bgimg" src="img/hero.jpg" alt="" aria-hidden="true">
   <nav>
-    <a class="wm" href="#top">Fixtrace<i>.</i><small>修迹</small></a>
+    <a class="wm" href="#top" aria-label="Fixtrace 修迹"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75Z" fill="none" stroke="#F7F7F4" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.4 18.6A6 6 0 1 1 16 22" fill="none" stroke="#00E08A" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.3" fill="#00E08A"/><circle cx="16" cy="16" r="1.5" fill="#F7F7F4"/></svg><span class="wt"><b>Fixtrace</b><small>修迹</small></span></a>
     <div class="links"><a href="#loop">商业闭环</a><a href="#kit">硬件</a><a href="#demo">数据</a><a href="#pipeline">交付</a><a href="#buyers">用途</a><a href="#contact">联系</a></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中</button></div>
-      <a class="btn" href="#demo" style="padding:8px 16px;font-size:13px">看 Demo</a>
+      <a class="btn navbtn" href="#demo">看 Demo</a>
     </div>
   </nav>
   <span class="cbadge">概念图 · AI 生成</span>
@@ -620,7 +624,7 @@ figure{margin:0}
 <footer class="band">
   <div class="in">
     <div class="cols">
-      <div><a class="wm" href="#top" style="color:var(--ink)">Fixtrace<i>.</i><small>修迹</small></a><p style="margin-top:10px">汽修现场的多模态数据。</p></div>
+      <div><a class="wm" style="color:var(--ink)" href="#top" aria-label="Fixtrace 修迹"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 26.8 9.75v12.5L16 28.5 5.2 22.25V9.75Z" fill="none" stroke="#0E1014" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.4 18.6A6 6 0 1 1 16 22" fill="none" stroke="#00E08A" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.3" fill="#00E08A"/><circle cx="16" cy="16" r="1.5" fill="#0E1014"/></svg><span class="wt"><b>Fixtrace</b><small>修迹</small></span></a><p style="margin-top:10px">汽修现场的多模态数据。</p></div>
       <div><b>产品</b><a href="#kit">硬件</a><a href="#pipeline">数据链</a><a href="#bundle">数据包</a><a href="#quality">精度</a></div>
       <div><b>Demo</b><a href="#demo">3D 手部轨迹</a><a href="#ai">AI 处理</a><a href="#segments">动作分段</a><a href="#next">下一步</a></div>
       <div><b>公司</b><a href="#loop">商业闭环</a><a href="#why">为什么是机修</a><a href="#buyers">谁需要</a><a href="#contact">联系</a></div>
@@ -1305,6 +1309,21 @@ $i("hAtom").addEventListener("click", (e) => {
 document.addEventListener("click", (e) => { if (e.target.closest(".lang button")) setTimeout(renderAI, 0); });
 }
 
+</script>
+<script>
+(() => {
+  const nav = document.querySelector(".cover nav"), bar = document.querySelector(".navfix");
+  const sync = () => { bar.innerHTML = nav.outerHTML; bar.querySelectorAll(".lang button").forEach((b) => b.onclick = () => document.querySelector(`.cover nav .lang button[data-lang=${b.dataset.lang}]`).click()); spy(); };
+  const ids = [...nav.querySelectorAll(".links a")].map((a) => a.getAttribute("href").slice(1));
+  function spy() {
+    const y = scrollY + 140; let cur = "";
+    for (const id of ids) { const el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; }
+    document.querySelectorAll("nav .links a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }
+  addEventListener("scroll", () => { const s = scrollY > nav.offsetTop + nav.offsetHeight + 40; bar.classList.toggle("show", s); bar.setAttribute("aria-hidden", String(!s)); spy(); }, {passive: true});
+  new MutationObserver(sync).observe(nav, {subtree: true, characterData: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"]});
+  sync();
+})();
 </script>
 </body>
 </html>
