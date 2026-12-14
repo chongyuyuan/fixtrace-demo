@@ -72,6 +72,7 @@ nav .links a:hover{color:#fff}
 .imu .hd .num{letter-spacing:0;color:#C9CED8}
 .imu .hd i{font-style:normal;font-weight:600}
 .imu canvas{display:block;width:100%;height:120px}
+.imu .syn{border-style:dashed}.imu .dm{font-style:normal;margin-left:8px;letter-spacing:.3px}
 @media(max-width:1000px){.imu{grid-template-columns:minmax(0,1fr)}}
 .act{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(14,16,20,.88);color:#fff;border-radius:10px;padding:10px 14px 14px;display:none;flex-direction:column;gap:6px;
   border-left:4px solid var(--c);box-shadow:0 8px 28px rgba(0,0,0,.45);overflow:hidden;backdrop-filter:blur(6px)}
@@ -105,6 +106,20 @@ nav .links a:hover{color:#fff}
 .ch p{margin:0;font-size:14px;color:var(--mut)}
 .ch pre{margin:4px 0 0;background:var(--k);color:#C9CED8;border-radius:6px;padding:10px;font:11.5px/1.5 var(--mono)}
 .ch pre .demo{color:var(--warn)}
+.bv{position:relative;height:130px;border-radius:8px;overflow:hidden;background:var(--k);margin-bottom:6px}
+.bv svg,.bv img{position:absolute;inset:0;width:100%;height:100%;display:block}.bv img{object-fit:cover}
+.bv svg{padding:22px 10px 6px;box-sizing:border-box}
+.bv .cp{position:absolute;left:8px;top:8px;z-index:1;font-size:11px;background:rgba(14,16,20,.82);color:#fff;padding:2px 8px;border-radius:999px}
+.bv .cp.dm{color:#E0A100}
+.bv.demo{box-shadow:inset 0 0 0 1px rgba(224,161,0,.45)}
+.bv.kitcrop{background:#0E1014 url(img/kit.jpg) no-repeat;background-size:190%;background-position:6% 72%}
+.bvz{min-height:170px;border-radius:8px;background:var(--bg);border:1px solid var(--line);padding:12px;margin-bottom:4px;display:flex;flex-direction:column;gap:6px;font-size:12px;overflow:hidden}
+.bvz svg{width:100%;height:144px}
+.bvz .rh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.bvz .rr{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid var(--line);color:var(--mut)}
+.bvz .ok{color:var(--accd);font-weight:600}
+.bvz .sb{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:center;color:var(--mut)}
+.bvz .sb i{display:block;height:9px;border-radius:3px;background:var(--c)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
 .figs>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
 .figs .v{font-size:28px;font-weight:700;line-height:1.1}
@@ -173,53 +188,227 @@ footer .cols a:hover{color:var(--ink)}
 footer .fine{border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:1000px){.split,.cards4{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- v2: loop, kit, use, AI, pipeline ---------- */
+figure{margin:0}
+.cover{min-height:min(94vh,900px)}
+.cover .bgimg{position:absolute;z-index:0;left:0;top:118px;width:60%;height:calc(100% - 118px);object-fit:cover;object-position:0% 0%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 72%,transparent 100%)}
+.cover::after{background:linear-gradient(90deg,rgba(14,16,20,0) 0%,rgba(14,16,20,0) 45%,rgba(14,16,20,.5) 60%),linear-gradient(180deg,rgba(14,16,20,.88) 0%,rgba(14,16,20,.35) 14%,rgba(14,16,20,0) 26%,rgba(14,16,20,0) 55%,rgba(14,16,20,.92) 88%)}
+.cover .txt{margin-left:auto;max-width:620px}
+.cover h1{font-size:clamp(30px,3.5vw,47px);max-width:none}
+@media(max-width:1000px){.cover .txt{max-width:none}.cover .bgimg{opacity:.4;width:100%;top:0;height:100%;-webkit-mask-image:none;mask-image:none}}
+.cbadge{position:absolute;right:10px;bottom:10px;font-size:11px;letter-spacing:.4px;color:#C9CED8;background:rgba(14,16,20,.72);border:1px solid rgba(255,255,255,.16);padding:4px 9px;border-radius:999px;pointer-events:none;z-index:2}
+.cover>.cbadge{position:absolute;left:max(48px,5vw);right:auto;bottom:auto;top:132px}
+@media(max-width:600px){.cover>.cbadge{left:16px}}
+
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.loop a{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s}
+.loop a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.loop a:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;width:12px;height:12px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
+.loop .n{font-family:var(--mono);font-size:12px;color:var(--accd)}
+.loop b{font-size:22px}
+.loop p{margin:0;color:var(--mut);font-size:14px}
+.loop .go{margin-top:auto;padding-top:10px;font-size:12px;color:var(--accd)}
+.loopback{height:26px;margin:0 12.5%;border:2px dashed var(--acc);border-top:0;border-radius:0 0 14px 14px;opacity:.7;position:relative}
+.loopback::before{content:"";position:absolute;left:-7px;top:-6px;width:10px;height:10px;border-left:2px solid var(--acc);border-top:2px solid var(--acc);transform:rotate(45deg)}
+.lbtxt{text-align:center;font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:1000px){.loop{grid-template-columns:minmax(0,1fr);gap:14px}.loop a::after{display:none}.loopback{display:none}.lbtxt{text-align:left}}
+
+.kit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:24px;align-items:start}
+.kitimg{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--k3)}
+.kitimg img{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:rgba(14,16,20,.72);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;padding:0;animation:hsp 2.4s infinite}
+.hs.on{background:var(--acc);color:var(--k);border-color:var(--acc)}
+@keyframes hsp{0%{box-shadow:0 0 0 0 rgba(0,224,138,.55)}70%{box-shadow:0 0 0 12px rgba(0,224,138,0)}100%{box-shadow:0 0 0 0 rgba(0,224,138,0)}}
+@media(prefers-reduced-motion:reduce){.hs{animation:none}}
+.kitspec{display:grid;gap:10px}
+.ks{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:var(--k2);border:1px solid var(--k3);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+.ks.on{border-color:var(--acc)}
+.ks .n{width:26px;height:26px;border-radius:50%;border:1px solid var(--k3);display:grid;place-items:center;font-size:12px;font-weight:700;color:#C9CED8}
+.ks.on .n{background:var(--acc);color:var(--k);border-color:var(--acc)}
+.ks h3{font-size:15px;color:#fff;margin-bottom:4px}
+.ks ul{margin:0;padding-left:16px;color:#A9AFBC;font-size:13px}
+.ks li{margin:2px 0}
+.streams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.streams>div{background:var(--k2);border:1px solid var(--k3);border-radius:8px;padding:12px}
+.streams b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
+.streams span{font-size:12px;color:#A9AFBC}
+.streams .hi{border-color:var(--acc)}
+.story{position:relative;margin-top:24px;border-radius:12px;overflow:hidden}
+.story img{display:block;width:100%;height:auto}
+.story4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.story4 .n{font-family:var(--mono);font-size:12px;color:var(--accd)}
+.story4 b{display:block;font-size:16px;margin:4px 0}
+.story4 p{margin:0;color:var(--mut);font-size:14px}
+
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.more>div{background:var(--k2);border:1px dashed var(--k3);border-radius:8px;padding:8px 10px 10px}
+.more .hd{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:1px;color:var(--gray)}
+.dm{color:#E0A100;font-size:11px;letter-spacing:.4px}
+.more svg{display:block;width:100%;height:60px;margin-top:6px}
+.more p{margin:6px 0 0;font-size:12px;color:#A9AFBC}
+
+.ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.aic,.hier{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.aic p{margin:0;color:var(--mut);font-size:13.5px}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ah h3{font-size:16px}
+.fr,.asr,.h3d{border-radius:8px;aspect-ratio:16/10}
+.fr{position:relative;overflow:hidden;background:#000}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(14,16,20,.84);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.chips span.v{background:var(--c);color:#0E1014;border-color:transparent;font-weight:700}
+.asr,.h3d{background:var(--bg);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.asr svg{width:100%;height:52px}
+.bub{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:9px 12px;font-size:14px}
+.asrm{display:flex;gap:12px;font-size:11.5px;color:var(--mut)}
+.h3d b{display:block;font-size:24px;line-height:1.1}.h3d span{font-size:12.5px;color:var(--mut)}
+.btn.sm{align-self:flex-start;padding:7px 14px;font-size:13px;border-color:var(--line);color:var(--ink)}
+.hier{margin-top:12px}
+.hrow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center}
+.hl{font-size:12px;color:var(--mut)}
+.hbar{position:relative;height:30px;border-radius:6px;overflow:hidden;display:flex;align-items:center}
+#hTask{background:var(--k);color:#fff;padding:0 12px;font-size:13px;font-weight:600}
+#hSub{border:1.5px dashed var(--line);padding:0 12px;font-size:12.5px;color:var(--mut);white-space:nowrap;text-overflow:ellipsis}
+#hAtom{gap:1px;align-items:stretch}
+#hAtom i{display:block;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+#hAtom i:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.hax{margin-left:86px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.hleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-left:86px;font-size:12px;color:var(--mut)}
+.hleg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+
+.stl{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.s{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.s::before,.pipe li::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;box-sizing:border-box}
+.s.ok::before,.pipe li.ok::before{background:var(--acc)}
+.s.part::before,.pipe li.part::before{background:linear-gradient(90deg,var(--acc) 50%,transparent 50%);border:1.5px solid var(--acc)}
+.s.plan::before,.pipe li.plan::before{border:1.5px solid var(--gray)}
+.s.ok,.s.part{color:var(--accd)}.s.plan{color:var(--mut)}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.3fr) 28px minmax(0,1fr);margin-top:20px}
+.stg{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.stg .sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stg .n{font-family:var(--mono);font-size:12px;color:var(--accd)}
+.stg h3{font-size:19px}
+.stg .where{font-size:12px;color:var(--mut);margin-left:auto}
+.pipe ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
+.pipe li{display:flex;gap:8px;align-items:baseline}
+.pipe li.plan{color:var(--mut)}
+.svc{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;font-family:var(--mono)}
+.arr{position:relative}
+.arr::before{content:"";position:absolute;left:5px;right:8px;top:50%;height:2px;background:var(--acc)}
+.arr::after{content:"";position:absolute;right:5px;top:50%;width:9px;height:9px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
+.fn{font-size:12.5px;color:var(--mut);margin:14px 0 0}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.cards3>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.cards3 h3{font-size:17px}.cards3 p{margin:0;color:var(--mut);font-size:14px}
+.cards3 .use{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px}
+.tagx{align-self:flex-start;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--soft);color:var(--accd)}
+.tagx.exp{background:rgba(224,161,0,.14);color:light-dark(#8a6300,#E0A100)}
+@media(max-width:1000px){.kit,.more,.ai3,.cards3{grid-template-columns:minmax(0,1fr)}.streams{grid-template-columns:repeat(3,minmax(0,1fr))}.story4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pipe{grid-template-columns:minmax(0,1fr)}.arr{height:30px}.arr::before{left:50%;right:auto;top:4px;bottom:9px;width:2px;height:auto}.arr::after{left:calc(50% - 4px);right:auto;top:auto;bottom:5px;transform:rotate(135deg)}
+  .hax,.hleg{margin-left:0}.hrow{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
 
 <section class="band cover" id="top">
-  <video id="bgv" muted playsinline loop preload="auto" src="left_rect.mp4" aria-hidden="true"></video>
+  <img class="bgimg" src="img/hero.jpg" alt="" aria-hidden="true">
   <nav>
     <a class="wm" href="#top">Fixtrace<i>.</i><small>修迹</small></a>
-    <div class="links"><a href="#why">为什么</a><a href="#demo">Demo</a><a href="#bundle">数据包</a><a href="#buyers">谁在用</a><a href="#how">怎么做</a><a href="#contact">联系</a></div>
+    <div class="links"><a href="#loop">商业闭环</a><a href="#kit">硬件</a><a href="#demo">数据</a><a href="#pipeline">交付</a><a href="#buyers">用途</a><a href="#contact">联系</a></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中</button></div>
       <a class="btn" href="#demo" style="padding:8px 16px;font-size:13px">看 Demo</a>
     </div>
   </nav>
+  <span class="cbadge">概念图 · AI 生成</span>
   <div class="body">
-    <div class="lbl">修迹 Fixtrace · 汽修现场的多模态数据</div>
-    <h1>把老师傅的手艺，<br>变成 <em>AI 能学</em>的数据</h1>
-    <p class="lede">我们在真实维修工位，同步采集技师第一视角双目视频、双手 3D 轨迹、头部运动、工具与扭矩读数、车辆诊断数据和维修结果，整理成可以直接训练和评测的数据包。</p>
-    <div class="cta"><a class="btn pri" href="#demo">看 12 分钟拆车头 Demo →</a><a class="btn" href="#contact">聊聊你需要的数据</a></div>
+    <div class="txt">
+      <div class="lbl">修迹 Fixtrace · 机修现场的具身智能数据</div>
+      <h1>把技师拧紧的每一颗螺栓，<br>变成 <em>机器人能学</em>的数据</h1>
+      <p class="lede">一套戴在技师身上的采集套件，在真实机修工位同步记录双目第一视角、头部 IMU、语音、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。</p>
+      <div class="cta"><a class="btn pri" href="#loop">看完整闭环 →</a><a class="btn" href="#demo">看真实数据 Demo</a></div>
+    </div>
     <div class="stats" aria-label="下方 Demo 的实测结果">
       <div><b>21 点 × 2</b><span>双手关键点，米制 3D 坐标</span></div>
       <div><b>~6 mm</b><span>手腕处每像素视差的深度分辨率（理论值）</span></div>
       <div><b>57 段</b><span>动作分段，AI 标注 + AI 独立复核</span></div>
       <div><b>同一时钟</b><span>视频与 IMU 硬件同步</span></div>
     </div>
-    <div class="src">以上数字来自下方 Demo 的计算结果。背景与 Demo 画面来自 Akuma London 公开样本（CC BY-NC 4.0），仅用于技术评估，不是我们自己采集的数据。</div>
+    <div class="src">首屏人物和设备是 AI 生成的概念图，硬件仍在设计中。上面的数字来自下方 Demo 的计算结果；Demo 画面来自 Akuma London 公开样本（CC BY-NC 4.0），仅用于技术评估，不是我们自己采集的数据。</div>
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="in split">
-    <div>
-      <div class="lbl">为什么是汽修</div>
-      <h2>维修 AI 缺的不是视频，是带结果的视频</h2>
+
+<section class="band" id="loop">
+  <div class="in">
+    <div class="lbl">商业闭环</div>
+    <h2>从一套硬件，到一份买家愿意付钱的数据</h2>
+    <div class="loop">
+      <a href="#kit"><span class="n">01</span><b>硬件</b><p>技师戴上采集套件，照常干活，一键录制。</p><span class="go">采集套件 · 门店使用</span></a>
+      <a href="#demo"><span class="n">02</span><b>数据</b><p>多路数据同一时钟，AI 切分、标注、重建 3D 手部。</p><span class="go">真实数据 Demo · AI 处理</span></a>
+      <a href="#pipeline"><span class="n">03</span><b>交付</b><p>自动上传 AWS，处理、质检，按买家格式打包。</p><span class="go">数据链 · 数据包</span></a>
+      <a href="#buyers"><span class="n">04</span><b>用途</b><p>机器人训练、保险理赔核验、门店培训和质检。</p><span class="go">三类买家</span></a>
     </div>
-    <div class="pts">
-      <div><span class="n">01</span><div><b>网上的维修视频只有过程，没有结果</b><p>修完有没有好、多久之后返修，公开视频里都没有。可是对维修决策模型来说，一次修复率才是要优化的目标。</p></div></div>
-      <div><span class="n">02</span><div><b>单纯的第一视角素材正在变便宜</b><p>第一视角视频的采集价格国内约 ¥100/小时、海外约 $15–50/小时，并且还在下降。只卖画面，很难长期有溢价。</p></div></div>
-      <div><span class="n">03</span><div><b>我们把画面和其他数据对齐</b><p>维修结果和返修记录、技师口述、工具扭矩、车辆诊断数据，按同一时钟对齐，再加上经销商现场的采集准入，这些是别人很难补齐的部分。</p></div></div>
+    <div class="loopback" aria-hidden="true"></div>
+    <p class="lbtxt">买家的新需求（任务类型、精度、格式）回到采集规格，驱动下一轮硬件和采集</p>
+  </div>
+</section>
+
+<section class="band hero" id="kit">
+  <div class="in">
+    <div class="lbl">01 · 硬件 · 一体化穿戴采集套件</div>
+    <h2 style="color:#fff">一套设备，五路数据，一个时钟</h2>
+    <p class="lede">头上只放传感器，计算和电池放在腰包，腕带戴在丁腈手套里面，底座负责充电和上传。技师不用学新东西：长按开始，放回结束。</p>
+    <span class="demo-note">概念设计 · 样机开发中 · 参数为设计目标</span>
+    <div class="kit">
+      <figure class="kitimg">
+        <img src="img/kit.jpg" alt="采集套件概念图">
+        <button class="hs" data-k="0" style="left:25%;top:37%" aria-label="头戴单元">1</button>
+        <button class="hs" data-k="1" style="left:80%;top:33%" aria-label="腰包主机">2</button>
+        <button class="hs" data-k="2" style="left:17%;top:62%" aria-label="腕带">3</button>
+        <button class="hs" data-k="3" style="left:76%;top:74%" aria-label="底座">4</button>
+        <span class="cbadge">概念图 · AI 生成</span>
+      </figure>
+      <div class="kitspec">
+        <div class="ks" data-k="0"><span class="n">1</span><div><h3>头戴单元</h3><ul><li>双目全局快门彩色相机 ×2，1920×1200，30–60 fps</li><li>鱼眼 120–150°，基线 6–8 cm</li><li>IMU 1 kHz，与相机同一个硬件时钟</li><li>双麦克风：技师解说和环境异响分轨</li><li>头上重量目标低于 200 g</li></ul></div></div>
+        <div class="ks" data-k="1"><span class="n">2</span><div><h3>腰包主机</h3><ul><li>主芯片硬件编码两路视频</li><li>同步单片机统一触发相机、打时间戳</li><li>无线接收腕带和扭力扳手</li><li>安全芯片逐段签名，防篡改</li><li>256 GB 存储，约 50 Wh 电池，撑一个班次</li></ul></div></div>
+        <div class="ks" data-k="2"><span class="n">3</span><div><h3>腕带</h3><ul><li>手腕 IMU，记录手腕转动</li><li>指尖压力片 ×3，记录接触时刻和握力</li><li>戴在丁腈手套里面，不影响手感</li></ul></div></div>
+        <div class="ks" data-k="3"><span class="n">4</span><div><h3>充电底座</h3><ul><li>放回即充电</li><li>网线自动上传，校验通过后才删除本地</li><li>指示灯显示上传进度</li></ul></div></div>
+      </div>
+    </div>
+    <div class="streams">
+      <div><b>双目视频</b><span>30–60 fps</span></div>
+      <div><b>头部 IMU</b><span>1 kHz</span></div>
+      <div><b>语音（双轨）</b><span>48 kHz</span></div>
+      <div><b>腕带 IMU + 指尖压力</b><span>≥200 Hz</span></div>
+      <div><b>扭力扳手</b><span>扭矩 + 转角曲线</span></div>
+      <div class="hi"><b>同步误差</b><span>目标低于 1 ms，每台出厂实测</span></div>
     </div>
   </div>
 </section>
+
+<section class="band" id="use">
+  <div class="in">
+    <div class="lbl">01 · 硬件 · 在门店里怎么用</div>
+    <h2>技师照常干活，数据自己跑</h2>
+    <figure class="story"><img src="img/story.jpg" alt="操作分镜概念图"><span class="cbadge">概念图 · AI 生成</span></figure>
+    <div class="story4">
+      <div><span class="n">01</span><b>从墙上的底座取下</b><p>设备满电，时钟已和底座对齐。</p></div>
+      <div><span class="n">02</span><b>长按 2 秒开始</b><p>震动一下、灯变绿，开始录制。</p></div>
+      <div><span class="n">03</span><b>看一眼工单二维码</b><p>录像自动绑定到这张工单的维修项目。</p></div>
+      <div><span class="n">04</span><b>下班放回底座</b><p>自动充电、上传，云端校验通过后清空本地。</p></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="band hero" id="demo">
   <div class="in">
-    <div class="lbl">Demo · 双目第一视角 + IMU</div>
-    <h2 style="color:#fff">一段 12 分钟的拆车头作业，拆成机器能读的数据</h2>
+    <div class="lbl">02 · 数据 · 真实数据样例</div>
+    <h2 style="color:#fff">戴上之后输出什么：一段 12 分钟的拆车头作业</h2>
     <p class="lede">技师戴着双目头显拆车头（12 分 30 秒）。我们把两路鱼眼画面校正对齐，左右画面各检测手部 21 个关键点后三角化，得到每个关键点的真实 3D 坐标（单位米），再用头显里的 IMU 算出头的朝向，把手的位置换算到"以头为中心、重力向下"的坐标系里。下面全部是计算结果，没有人工标注。</p>
     <span class="demo-note">素材：Akuma London 公开样本，仅用于技术评估 · 非我们自采</span>
     <div class="stage">
@@ -241,6 +430,8 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
     <div class="imu" aria-label="IMU 实时曲线">
       <div><div class="hd"><span>IMU 加速度 · m/s² · 前 8 秒 / 后 2 秒</span><span class="num" id="accV"></span></div><canvas id="accC"></canvas></div>
       <div><div class="hd"><span>IMU 角速度 · rad/s · 前 8 秒 / 后 2 秒</span><span class="num" id="gyrV"></span></div><canvas id="gyrC"></canvas></div>
+      <div class="syn"><div class="hd"><span>扭矩 · N·m <i class="dm">示意：按动作段生成，不是测量值</i></span><span class="num" id="tqV"></span></div><canvas id="tqC"></canvas></div>
+      <div class="syn"><div class="hd"><span>音频 · 解说 + 异响 <i class="dm">示意：本样本没有音频</i></span><span class="num" id="auV"></span></div><canvas id="auC"></canvas></div>
     </div>
     <div class="ctl">
       <button id="play">播放</button>
@@ -264,12 +455,13 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
     <div class="tl"><canvas id="tl" aria-label="时间轴，点击或拖动跳转"></canvas>
       <div class="foot"><span>点击或拖动跳转 · 逐帧计算结果（10 fps）</span><span id="tstat"></span></div></div>
     <div class="load" id="load"></div>
+
   </div>
 </section>
 
 <section class="band" id="segments" hidden>
   <div class="in">
-    <div class="lbl">动作分段 · 仅凭画面</div>
+    <div class="lbl">02 · 数据 · 动作分段（仅凭画面）</div>
     <h2>把 12 分钟拆成一段一段的动作</h2>
     <p class="lede" id="segLede"></p>
     <div class="segsum" id="segSum"></div>
@@ -277,9 +469,71 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
   </div>
 </section>
 
+<section class="band" id="ai">
+  <div class="in">
+    <div class="lbl">02 · 数据 · AI 处理</div>
+    <h2>AI 把原始数据变成有结构的标签</h2>
+    <p class="lede">语义标注、三层动作切分、语音识别和 3D 手部重建，全部对齐到同一条时间轴。下面的画面、标签和切分来自 Demo 样本的真实计算；语音部分样本里没有，只是示意。</p>
+    <div class="ai3">
+      <div class="aic">
+        <div class="ah"><h3>语义标注</h3><span class="s ok">已跑通</span></div>
+        <div class="fr"><img src="img/frame_seg28.jpg" alt="Demo 画面：拧松散热器和框架的连接螺栓"><div class="chips" id="semChips"></div></div>
+        <p>每段动作标注动词、对象、工具和用手情况。</p>
+      </div>
+      <div class="aic">
+        <div class="ah"><h3>语音识别</h3><span class="s plan">规划中</span></div>
+        <div class="asr"><svg id="wf2" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"></svg><div class="bub">“先把这颗卡扣撬松，别硬拉。”</div><div class="asrm"><span>技师解说</span><span>时间戳对齐</span><span class="dm">示意</span></div></div>
+        <p>解说和异响分轨转写，每句话带时间戳，挂到对应的动作段上。</p>
+      </div>
+      <div class="aic">
+        <div class="ah"><h3>3D 手部重建</h3><span class="s ok">已跑通</span></div>
+        <div class="h3d"><div><b>21 × 2</b><span>每只手 21 个关键点，米制 3D 坐标</span></div><div><b>10 fps</b><span>逐帧三角化，缺帧补全单独标记</span></div><a class="btn sm" href="#demo">在 Demo 里看 3D →</a></div>
+        <p>双目三角化得到真实距离，IMU 把手的位置换算到以头为中心的坐标系。</p>
+      </div>
+    </div>
+    <div class="hier">
+      <div class="ah"><h3>任务 / 子任务 / 原子动作</h3><span class="s part">部分实现</span></div>
+      <div class="hrow"><span class="hl">任务</span><div class="hbar" id="hTask"></div></div>
+      <div class="hrow"><span class="hl">子任务</span><div class="hbar" id="hSub"></div></div>
+      <div class="hrow"><span class="hl">原子动作</span><div class="hbar" id="hAtom"></div></div>
+      <div class="hax" id="hAx"></div>
+      <div class="hleg" id="hLeg"></div>
+      <p class="fn" id="hNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pipeline" style="background:var(--card)">
+  <div class="in">
+    <div class="lbl">03 · 交付 · 基于 AWS 的数据链</div>
+    <h2>从工位到买家：采集、上传、处理、交付</h2>
+    <p class="lede">每条数据都能追溯回原始画面、读数和处理步骤。下面如实标出每一步的进度。</p>
+    <div class="stl"><span class="s ok">已跑通</span><span class="s part">部分实现</span><span class="s plan">规划中</span></div>
+    <div class="pipe">
+      <div class="stg"><div class="sh"><span class="n">01</span><h3>采集</h3><span class="where">设备端</span></div>
+        <ul><li class="plan">硬件触发，两路相机同时曝光</li><li class="plan">统一时钟打时间戳，目标低于 1 ms</li><li class="plan">每 1 分钟切一段，出故障最多丢 1 分钟</li><li class="plan">安全芯片逐段签名，防篡改</li></ul>
+        <div class="svc">腰包主机 · 本地 256 GB</div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stg"><div class="sh"><span class="n">02</span><h3>上传</h3><span class="where">底座 → AWS</span></div>
+        <ul><li class="plan">设备证书登录，不在设备里存密码</li><li class="plan">分块上传，断点续传</li><li class="plan">云端校验签名，通过后才删除本地</li></ul>
+        <div class="svc">AWS IoT Core · Amazon S3</div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stg"><div class="sh"><span class="n">03</span><h3>处理</h3><span class="where">云端流水线</span></div>
+        <ul><li class="ok">双目去畸变 + 3D 手部重建</li><li class="ok">缺帧补全，补出来的帧单独标记</li><li class="ok">IMU 头部姿态</li><li class="ok">原子动作切分 + 语义标注，另一个 AI 独立复核</li><li class="part">工具识别</li><li class="part">多层质检</li><li class="plan">语音识别</li><li class="plan">人脸和车牌脱敏</li></ul>
+        <div class="svc">AWS Step Functions · AWS Batch（GPU）</div></div>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="stg"><div class="sh"><span class="n">04</span><h3>交付</h3><span class="where">买家</span></div>
+        <ul><li class="ok">逐帧 JSON</li><li class="plan">LeRobot、MCAP 格式</li><li class="plan">按买家定制的数据包</li><li class="plan">带签名的维修证据报告</li></ul>
+        <div class="svc">Amazon S3 · AWS Data Exchange</div></div>
+    </div>
+    <p class="fn">「已跑通」指在本地对 Demo 样本跑通，还没有部署到 AWS；卡片底部的 AWS 服务是规划中的架构。</p>
+  </div>
+</section>
+
+
 <section class="band" id="bundle">
   <div class="in">
-    <div class="lbl">数据包</div>
+    <div class="lbl">03 · 交付 · 数据包</div>
     <h2>一条数据包里有什么：6 类原始数据</h2>
     <p class="lede">绿色是这份样本里已有的真实传感器数据，蓝色是我们从中计算出来的结果，黄色是样本里没有、需要在自己的采集中加上的部分，代码块里的数值只是格式示意。</p>
     <div class="bundle" id="bgrid"></div>
@@ -288,27 +542,48 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
 
 <section class="band" id="buyers">
   <div class="in">
-    <div class="lbl">谁需要这些数据</div>
-    <h2>四类团队，四种用法</h2>
-    <div class="cards4">
-      <div><h3>维修决策 AI</h3><p>故障诊断和维修方案推荐模型，需要「症状 → 操作 → 结果」完整闭环的案例。</p><div class="use">关键数据：诊断数据、维修结果、返修记录</div></div>
-      <div><h3>维修连锁</h3><p>新技师培训、作业标准化、质检抽查，需要把好技师的操作过程拆成步骤。</p><div class="use">关键数据：动作分段、工具使用、技师口述</div></div>
-      <div><h3>主机厂售后</h3><p>维修手册验证、工时测定、新车型的可维修性评估。</p><div class="use">关键数据：步骤时长、扭矩读数、零件对象</div></div>
-      <div><h3>具身智能</h3><p>灵巧手和双臂机器人学操作，需要真实场景下带 3D 手部轨迹的示范。</p><div class="use">关键数据：双手 3D 轨迹、头部姿态、接触与力</div></div>
+    <div class="lbl">04 · 用途 · 谁需要这些数据</div>
+    <h2>三类买家，三种用法</h2>
+    <div class="cards3">
+      <div><div class="bvz"><svg viewBox="0 0 300 120" aria-hidden="true">
+<g stroke="#00B873" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M46 104 L30 82 L18 64 L10 48"/><path d="M46 104 L40 66 L38 44 L37 28"/><path d="M46 104 L52 64 L53 40 L54 24"/><path d="M46 104 L62 68 L66 46 L68 32"/><path d="M46 104 L70 76 L78 60 L83 48"/></g>
+<g fill="#00B873"><circle cx="46" cy="104" r="4"/><circle cx="10" cy="48" r="3"/><circle cx="37" cy="28" r="3"/><circle cx="54" cy="24" r="3"/><circle cx="68" cy="32" r="3"/><circle cx="83" cy="48" r="3"/></g>
+<path d="M110 66 H178" stroke="#8A90A0" stroke-width="2" stroke-dasharray="5 4"/><path d="M172 59 L180 66 L172 73" fill="none" stroke="#8A90A0" stroke-width="2"/>
+<text x="144" y="56" text-anchor="middle" font-size="11" fill="#8A90A0">LeRobot</text>
+<g stroke="#5A6171" stroke-width="7" stroke-linecap="round" fill="none"><path d="M288 112 L262 78 L228 62"/></g>
+<g fill="#00E08A"><circle cx="262" cy="78" r="5"/><circle cx="228" cy="62" r="5"/></g>
+<g stroke="#5A6171" stroke-width="4" stroke-linecap="round" fill="none"><path d="M228 62 L208 46 L196 48"/><path d="M228 62 L210 74 L198 70"/></g>
+</svg></div>
+<span class="tagx">主要买家</span><h3>具身智能 / 机器人公司</h3><p>灵巧手和双臂机器人学机修操作：拧、拆、对位、用力。需要真实场景里带 3D 手部动作和力的示范。</p><div class="use">关键数据：双手 3D 动作、指尖压力、扭矩曲线、原子动作标签 · 交付格式：LeRobot / MCAP</div></div>
+      <div><div class="bvz"><div class="rh"><b>维修证据报告</b><span class="dm">示意</span></div>
+<div class="rr"><span>左前轮螺栓 ×5</span><span class="ok">✓ 扭矩达标</span></div>
+<div class="rr"><span>卡钳支架螺栓 ×2</span><span class="ok">✓ 扭矩达标</span></div>
+<div class="rr"><span>维修前 / 后画面</span><span>已附</span></div>
+<div class="rr"><span>设备签名</span><span class="ok">✓ 校验通过</span></div></div>
+<span class="tagx exp">探索中</span><h3>保险公司</h3><p>核验理赔维修有没有做到位：该拧的螺栓是否按规范拧紧，维修前后状态如何，数据有没有被改过。</p><div class="use">关键数据：逐颗扭矩、维修前后画面、设备签名和时间戳</div></div>
+      <div><div class="bvz"><div class="rh"><b>标准作业：更换刹车片</b><span class="dm">示意</span></div>
+<div class="sb"><span>拆轮胎</span><i style="--c:#4FB3FF;width:30%"></i></div>
+<div class="sb"><span>拆卡钳</span><i style="--c:#8FD3FF;width:42%"></i></div>
+<div class="sb"><span>更换刹车片</span><i style="--c:#B98CFF;width:64%"></i></div>
+<div class="sb"><span>扭矩紧固</span><i style="--c:#00E08A;width:38%"></i></div>
+<div class="sb"><span>复检</span><i style="--c:#E0A100;width:20%"></i></div></div>
+<span class="tagx exp">探索中</span><h3>维修连锁</h3><p>新技师培训、作业标准化、质检抽查，需要把好技师的操作拆成步骤。</p><div class="use">关键数据：动作分段、步骤时长、扭矩达标率</div></div>
     </div>
+    <p class="fn">目前还没有签约客户，以上是我们判断的目标买家。</p>
   </div>
 </section>
 
-<section class="band" id="how" style="background:var(--card)">
-  <div class="in">
-    <div class="lbl">我们怎么做</div>
-    <h2>从工位到数据包，五步</h2>
-    <div class="steps">
-      <div><span class="n">01</span><h3>采集</h3><p>双目头显 + IMU，领夹麦录解说、环境麦录异响，工具贴 RFID，扭力扳手记录扭矩和转角，OBD 或诊断仪导出车辆数据。</p></div>
-      <div><span class="n">02</span><h3>同步</h3><p>所有传感器对齐到同一时钟，工单、维修结果和返修记录关联到同一个作业。</p></div>
-      <div><span class="n">03</span><h3>计算</h3><p>去畸变、双目三角化得到双手 3D 轨迹，IMU 算头部姿态，语音转写，工具身份按标签和读数对齐。</p></div>
-      <div><span class="n">04</span><h3>复核</h3><p>AI 先标注动作分段，另一个 AI 独立复核，有分歧或低置信的段落交给人工确认。</p></div>
-      <div><span class="n">05</span><h3>交付</h3><p>按买家需要的格式导出，比如 LeRobot、MCAP 或逐帧 JSON，并附上精度说明。</p></div>
+
+<section class="band" id="why">
+  <div class="in split">
+    <div>
+      <div class="lbl">为什么是机修</div>
+      <h2>机器人缺的不是视频，是带力和结果的视频</h2>
+    </div>
+    <div class="pts">
+      <div><span class="n">01</span><div><b>网上的维修视频只有过程，没有结果</b><p>螺栓拧到了多少扭矩、修完有没有返修，公开视频里都没有。机器人要学的是「做到位」，不只是「做过」。</p></div></div>
+      <div><span class="n">02</span><div><b>单纯的第一视角素材正在变便宜</b><p>公开报道里，国内双目第一视角分包约每小时 ¥40–50，海外平台每个合格小时约 $12–20，并且还在下降。只卖画面，很难长期有溢价。</p></div></div>
+      <div><span class="n">03</span><div><b>我们把画面和其他数据对齐</b><p>逐颗螺栓的扭矩和转角曲线、指尖接触和握力、技师口述、维修结果和返修记录，按同一时钟对齐，再加上门店现场的采集准入，这些是别人很难补齐的部分。</p></div></div>
     </div>
   </div>
 </section>
@@ -346,12 +621,13 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
   <div class="in">
     <div class="cols">
       <div><a class="wm" href="#top" style="color:var(--ink)">Fixtrace<i>.</i><small>修迹</small></a><p style="margin-top:10px">汽修现场的多模态数据。</p></div>
-      <div><b>产品</b><a href="#bundle">数据包</a><a href="#quality">精度</a><a href="#how">采集流程</a></div>
-      <div><b>Demo</b><a href="#demo">3D 手部轨迹</a><a href="#segments">动作分段</a><a href="#next">下一步</a></div>
-      <div><b>公司</b><a href="#why">为什么是汽修</a><a href="#buyers">谁需要</a><a href="#contact">联系</a></div>
+      <div><b>产品</b><a href="#kit">硬件</a><a href="#pipeline">数据链</a><a href="#bundle">数据包</a><a href="#quality">精度</a></div>
+      <div><b>Demo</b><a href="#demo">3D 手部轨迹</a><a href="#ai">AI 处理</a><a href="#segments">动作分段</a><a href="#next">下一步</a></div>
+      <div><b>公司</b><a href="#loop">商业闭环</a><a href="#why">为什么是机修</a><a href="#buyers">谁需要</a><a href="#contact">联系</a></div>
     </div>
     <div class="fine">
-    <p>© 2026 修迹 Fixtrace（暂定名）· 原型演示，2026-12-12</p>
+    <p>© 2026 修迹 Fixtrace（暂定名）· 原型演示，2026-12-13</p>
+    <p>首屏、硬件和门店场景图为 AI 生成的概念图，不是实物照片；硬件仍在设计中，参数为设计目标。</p>
     <p>数据来源：Akuma London《Egocentric stereo footage: car service (preview sample)》Episode 0，<a href="https://huggingface.co/datasets/akumalondon/egocentric-car-service-stereo-sample">Hugging Face</a>，许可 CC BY-NC 4.0（仅限评估、非商业）。采集设备 GI Labs EGO1GS。视频已按标定参数去畸变，未做其他修改。</p>
     <p>许可协议：<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · 演示素材仅用于非商业的技术评估</p>
     <p>计算：MediaPipe Hand Landmarker（左右目分别检测）、OpenCV 鱼眼双目校正与三角化、IMU 互补滤波求头部姿态。动作分段由 AI 标注并由另一个 AI 复核，未经人工校对。</p>
@@ -362,9 +638,12 @@ footer .fine{border-top:1px solid var(--line);padding-top:16px}
 <script>
 /* ---------- i18n: English default, Chinese source text kept in the HTML ---------- */
 const ZH_EN = {"为什么": "Why", "数据包": "Data bundle", "谁在用": "Who it's for", "怎么做": "How", "联系": "Contact", "看 Demo": "See the demo", "修迹 Fixtrace · 汽修现场的多模态数据": "Fixtrace · Multimodal data from real repair bays", "把老师傅的手艺，": "Turn mechanics' craft", "变成": "into data", "AI 能学": "AI can learn from", "的数据": "", "我们在真实维修工位，同步采集技师第一视角双目视频、双手 3D 轨迹、头部运动、工具与扭矩读数、车辆诊断数据和维修结果，整理成可以直接训练和评测的数据包。": "In real repair bays we capture, on one clock, the technician's first-person stereo video, 3D tracks of both hands, head motion, tool and torque readings, vehicle diagnostics and the repair outcome, and package them as datasets ready for training and evaluation.", "看 12 分钟拆车头 Demo →": "Watch the 12-minute front-end teardown →", "聊聊你需要的数据": "Tell us what data you need", "21 点 × 2": "21 pts × 2", "双手关键点，米制 3D 坐标": "hand keypoints per hand, metric 3D", "手腕处每像素视差的深度分辨率（理论值）": "depth resolution per pixel of disparity at the wrist (theoretical)", "57 段": "57 segments", "动作分段，AI 标注 + AI 独立复核": "action segments, AI-labelled + independent AI review", "同一时钟": "One clock", "视频与 IMU 硬件同步": "video and IMU hardware-synced", "以上数字来自下方 Demo 的计算结果。背景与 Demo 画面来自 Akuma London 公开样本（CC BY-NC 4.0），仅用于技术评估，不是我们自己采集的数据。": "Figures above are computed from the demo below. Background and demo footage come from Akuma London's public sample (CC BY-NC 4.0), used for technical evaluation only. It is not data we collected.", "为什么是汽修": "Why car repair", "维修 AI 缺的不是视频，是带结果的视频": "Repair AI doesn't lack video. It lacks video with outcomes", "网上的维修视频只有过程，没有结果": "Online repair videos show the work, not the result", "修完有没有好、多久之后返修，公开视频里都没有。可是对维修决策模型来说，一次修复率才是要优化的目标。": "Whether the fix held, or how soon the car came back, is never in public video. Yet for repair-decision models, first-time fix rate is the very target to optimise.", "单纯的第一视角素材正在变便宜": "Plain first-person footage is getting cheaper", "第一视角视频的采集价格国内约 ¥100/小时、海外约 $15–50/小时，并且还在下降。只卖画面，很难长期有溢价。": "First-person capture costs roughly ¥100/hour in China and $15–50/hour elsewhere, and is still falling. Footage alone is hard to sell at a premium for long.", "我们把画面和其他数据对齐": "We align the video with everything else", "维修结果和返修记录、技师口述、工具扭矩、车辆诊断数据，按同一时钟对齐，再加上经销商现场的采集准入，这些是别人很难补齐的部分。": "Repair outcomes and comebacks, technician narration, tool torque and vehicle diagnostics, aligned on one clock, plus on-site access at dealerships: the parts others find hard to fill in.", "Demo · 双目第一视角 + IMU": "Demo · Stereo first-person + IMU", "一段 12 分钟的拆车头作业，拆成机器能读的数据": "A 12-minute front-end teardown, turned into machine-readable data", "技师戴着双目头显拆车头（12 分 30 秒）。我们把两路鱼眼画面校正对齐，左右画面各检测手部 21 个关键点后三角化，得到每个关键点的真实 3D 坐标（单位米），再用头显里的 IMU 算出头的朝向，把手的位置换算到\"以头为中心、重力向下\"的坐标系里。下面全部是计算结果，没有人工标注。": "A technician wearing a stereo headset removes the front end of a car (12 min 30 s). We rectify both fisheye views, detect 21 hand keypoints in each, triangulate them into metric 3D, and use the headset IMU to express hand positions in a head-centred, gravity-down frame. Everything below is computed; nothing is hand-annotated.", "素材：Akuma London 公开样本，仅用于技术评估 · 非我们自采": "Footage: Akuma London public sample, for technical evaluation only · not collected by us", "左目画面（已去鱼眼畸变）+ 2D 关键点": "Left view (fisheye rectified) + 2D keypoints", "3D 视图 · 拖动旋转 · 滚轮缩放": "3D view · drag to rotate · scroll to zoom", "斜后方": "Orbit", "俯视": "Top", "侧视": "Side", "第一人称": "First person", "左手": "Left hand", "右手": "Right hand", "头（原点）": "Head (origin)", "地面网格 10 cm": "Floor grid 10 cm", "半透明 = 补帧": "Translucent = gap-filled", "IMU 加速度 · m/s² · 前 8 秒 / 后 2 秒": "IMU acceleration · m/s² · last 8 s / next 2 s", "IMU 角速度 · rad/s · 前 8 秒 / 后 2 秒": "IMU angular velocity · rad/s · last 8 s / next 2 s", "播放": "Play", "轨迹 2 秒": "Trail 2 s", "5 秒": "5 s", "15 秒": "15 s", "补帧": "Gap fill", "左手离头": "Left hand to head", "右手离头": "Right hand to head", "双手间距": "Hand spacing", "手腕速度": "Wrist speed", "头部俯仰（IMU）": "Head pitch (IMU)", "头部侧倾（IMU）": "Head roll (IMU)", "点击或拖动跳转 · 逐帧计算结果（10 fps）": "Click or drag to seek · per-frame results (10 fps)", "动作分段 · 仅凭画面": "Action segments · from video only", "把 12 分钟拆成一段一段的动作": "Twelve minutes, broken into actions", "时间": "Time", "动作": "Action", "工具": "Tool", "手": "Hand", "复核": "Review", "一条数据包里有什么：6 类原始数据": "What's in a bundle: 6 kinds of raw data", "绿色是这份样本里已有的真实传感器数据，蓝色是我们从中计算出来的结果，黄色是样本里没有、需要在自己的采集中加上的部分，代码块里的数值只是格式示意。": "Green is real sensor data already in this sample, blue is what we compute from it, and yellow is missing from the sample and must be added in our own capture. Values in the code blocks only illustrate the format.", "谁需要这些数据": "Who needs this data", "四类团队，四种用法": "Four kinds of teams, four uses", "维修决策 AI": "Repair-decision AI", "故障诊断和维修方案推荐模型，需要「症状 → 操作 → 结果」完整闭环的案例。": "Diagnosis and repair-recommendation models need complete symptom → action → outcome cases.", "关键数据：诊断数据、维修结果、返修记录": "Key data: diagnostics, outcomes, comebacks", "维修连锁": "Repair chains", "新技师培训、作业标准化、质检抽查，需要把好技师的操作过程拆成步骤。": "Training new technicians, standardising work and spot-checking quality means breaking good technicians' work into steps.", "关键数据：动作分段、工具使用、技师口述": "Key data: action segments, tool use, narration", "主机厂售后": "OEM after-sales", "维修手册验证、工时测定、新车型的可维修性评估。": "Validating repair manuals, setting labour times, assessing serviceability of new models.", "关键数据：步骤时长、扭矩读数、零件对象": "Key data: step durations, torque readings, parts", "具身智能": "Embodied AI", "灵巧手和双臂机器人学操作，需要真实场景下带 3D 手部轨迹的示范。": "Dexterous-hand and bimanual robots need real-world demonstrations with 3D hand tracks.", "关键数据：双手 3D 轨迹、头部姿态、接触与力": "Key data: 3D hand tracks, head pose, contact and force", "我们怎么做": "How we work", "从工位到数据包，五步": "From repair bay to data bundle in five steps", "采集": "Capture", "双目头显 + IMU，领夹麦录解说、环境麦录异响，工具贴 RFID，扭力扳手记录扭矩和转角，OBD 或诊断仪导出车辆数据。": "Stereo headset + IMU, lapel mic for narration and ambient mic for noises, RFID-tagged tools, torque wrenches logging torque and angle, vehicle data from OBD or the scan tool.", "同步": "Sync", "所有传感器对齐到同一时钟，工单、维修结果和返修记录关联到同一个作业。": "Every sensor on one clock; work order, outcome and comeback records linked to the same job.", "计算": "Compute", "去畸变、双目三角化得到双手 3D 轨迹，IMU 算头部姿态，语音转写，工具身份按标签和读数对齐。": "Rectification and stereo triangulation for 3D hand tracks, IMU for head pose, speech transcription, tool identity aligned from tags and readings.", "AI 先标注动作分段，另一个 AI 独立复核，有分歧或低置信的段落交给人工确认。": "One AI labels action segments, a second AI reviews them independently, and disagreements or low-confidence segments go to a person.", "交付": "Deliver", "按买家需要的格式导出，比如 LeRobot、MCAP 或逐帧 JSON，并附上精度说明。": "Export in the buyer's format, such as LeRobot, MCAP or per-frame JSON, with an accuracy report.", "3D 精度：毫米级的深度分辨率，前提是两个镜头都看得到手": "3D accuracy: millimetre-level depth resolution, as long as both cameras see the hand", "要做成可交付的数据，还差什么": "What's still missing for deliverable data", "世界坐标轨迹": "World-frame tracks", "现在的轨迹是相对头的。加上双目视觉里程计（VIO），就能把手的轨迹放到车间的固定坐标系里，头怎么走动都不影响。": "Tracks are currently relative to the head. Adding stereo visual-inertial odometry (VIO) puts them in a fixed workshop frame, regardless of head motion.", "手部关键点再训练": "Retrained hand keypoints", "现成模型在手套、遮挡、手只露一半时会丢点或抖动。用自采数据微调，或换双目联合的 3D 手部模型。": "Off-the-shelf models drop or jitter keypoints with gloves, occlusion or half-visible hands. Fine-tune on our own data, or switch to a joint stereo 3D hand model.", "和工具、扭矩、诊断数据对齐": "Aligned with tools, torque and diagnostics", "工具标签和扭矩扳手读数按同一时钟写进来，就能知道\"这只手在这一刻用哪件工具、打了多少扭矩\"。": "With tool tags and torque-wrench readings on the same clock, we know which tool this hand held at this moment, and how much torque it applied.", "正在寻找第一批合作伙伴": "Looking for our first partners", "如果你在做维修 AI、经营维修门店或负责主机厂售后，想聊聊需要什么数据、什么格式，欢迎联系我们。": "If you build repair AI, run repair shops or lead OEM after-sales, and want to talk about what data and formats you need, get in touch.", "联系方式待补充": "Contact details coming soon", "汽修现场的多模态数据。": "Multimodal data from real repair bays.", "许可协议：": "License: ", "· 演示素材仅用于非商业的技术评估": "· demo footage used for non-commercial technical evaluation only", "🔊 AI 配音": "🔊 AI voice-over", "用浏览器语音合成读出当前动作段（机器配音，不是技师原声）": "Read each action segment aloud with your browser's speech synthesis (machine voice, not the technician)", "配音语言": "Voice-over language", "产品": "Product", "精度": "Accuracy", "采集流程": "Capture process", "3D 手部轨迹": "3D hand tracks", "动作分段": "Action segments", "下一步": "Next steps", "公司": "Company", "谁需要": "Who it's for", "© 2026 修迹 Fixtrace（暂定名）· 原型演示，2026-12-12": "© 2026 Fixtrace (working name) · prototype demo, 2026-12-12", "数据来源：Akuma London《Egocentric stereo footage: car service (preview sample)》Episode 0，": "Source: Akuma London, \"Egocentric stereo footage: car service (preview sample)\", episode 0, ", "，许可 CC BY-NC 4.0（仅限评估、非商业）。采集设备 GI Labs EGO1GS。视频已按标定参数去畸变，未做其他修改。": ", licensed CC BY-NC 4.0 (evaluation only, non-commercial). Captured on a GI Labs EGO1GS. Video rectified with the supplied calibration; no other edits.", "计算：MediaPipe Hand Landmarker（左右目分别检测）、OpenCV 鱼眼双目校正与三角化、IMU 互补滤波求头部姿态。动作分段由 AI 标注并由另一个 AI 复核，未经人工校对。": "Computation: MediaPipe Hand Landmarker (each camera separately), OpenCV fisheye stereo rectification and triangulation, IMU complementary filter for head pose. Action segments labelled by one AI and reviewed by another; not checked by a person.", "IMU 实时曲线": "Live IMU plots", "下方 Demo 的实测结果": "Measured results from the demo below", "时间轴，点击或拖动跳转": "Timeline, click or drag to seek", "显示由插值补出来的 3D 帧": "Show 3D frames filled by interpolation", "视角": "Viewpoint"};
+Object.assign(ZH_EN, {"扭矩 · N·m": "Torque · N·m", "示意：按动作段生成，不是测量值": "Illustration: generated from action segments, not measured", "音频 · 解说 + 异响": "Audio · narration + noises", "示意：本样本没有音频": "Illustration: this sample has no audio"});
+Object.assign(ZH_EN, {"商业闭环": "Business loop", "硬件": "Hardware", "数据": "Data", "用途": "Use", "概念图 · AI 生成": "Concept image · AI-generated", "修迹 Fixtrace · 机修现场的具身智能数据": "Fixtrace · Embodied-AI data from real mechanical repair", "把技师拧紧的每一颗螺栓，": "Turn every bolt a mechanic tightens", "机器人能学": "robots can learn from", "一套戴在技师身上的采集套件，在真实机修工位同步记录双目第一视角、头部 IMU、语音、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。": "A capture kit worn by the technician records, on one clock, stereo first-person video, head IMU, voice, 3D motion of both hands, fingertip pressure and tool torque in real repair bays. Back on the dock, data uploads to AWS, where a cloud pipeline segments, labels and checks it before delivery to embodied-AI companies and insurers.", "看完整闭环 →": "See the full loop →", "看真实数据 Demo": "See the real-data demo", "首屏人物和设备是 AI 生成的概念图，硬件仍在设计中。上面的数字来自下方 Demo 的计算结果；Demo 画面来自 Akuma London 公开样本（CC BY-NC 4.0），仅用于技术评估，不是我们自己采集的数据。": "The person and devices above are an AI-generated concept image; the hardware is still being designed. The figures come from the demo below, whose footage is Akuma London's public sample (CC BY-NC 4.0), used for technical evaluation only. It is not data we collected.", "从一套硬件，到一份买家愿意付钱的数据": "From one hardware kit to data a buyer will pay for", "技师戴上采集套件，照常干活，一键录制。": "The technician wears the kit, works as usual and records with one button.", "采集套件 · 门店使用": "Capture kit · in the shop", "多路数据同一时钟，AI 切分、标注、重建 3D 手部。": "Every stream on one clock; AI segments, labels and reconstructs 3D hands.", "真实数据 Demo · AI 处理": "Real-data demo · AI processing", "自动上传 AWS，处理、质检，按买家格式打包。": "Auto-upload to AWS, processing, QA, packaged in the buyer's format.", "数据链 · 数据包": "Data pipeline · data bundle", "机器人训练、保险理赔核验、门店培训和质检。": "Robot training, insurance claim verification, shop training and QA.", "三类买家": "Three kinds of buyers", "买家的新需求（任务类型、精度、格式）回到采集规格，驱动下一轮硬件和采集": "Buyers' new requirements (tasks, accuracy, formats) flow back into the capture spec and drive the next round of hardware and capture", "01 · 硬件 · 一体化穿戴采集套件": "01 · Hardware · Integrated wearable capture kit", "一套设备，五路数据，一个时钟": "One kit, five data streams, one clock", "头上只放传感器，计算和电池放在腰包，腕带戴在丁腈手套里面，底座负责充电和上传。技师不用学新东西：长按开始，放回结束。": "Only sensors on the head; compute and battery in a belt pack; wrist bands under the nitrile gloves; a dock for charging and upload. Nothing new to learn: hold to start, dock to finish.", "概念设计 · 样机开发中 · 参数为设计目标": "Concept design · prototype in development · specs are design targets", "头戴单元": "Head unit", "腰包主机": "Belt pack", "腕带": "Wrist bands", "底座": "Dock", "双目全局快门彩色相机 ×2，1920×1200，30–60 fps": "2 × global-shutter colour cameras, 1920×1200, 30–60 fps", "鱼眼 120–150°，基线 6–8 cm": "Fisheye 120–150°, 6–8 cm baseline", "IMU 1 kHz，与相机同一个硬件时钟": "1 kHz IMU on the cameras' hardware clock", "双麦克风：技师解说和环境异响分轨": "Two mics: narration and ambient noise on separate tracks", "头上重量目标低于 200 g": "Target weight on the head under 200 g", "主芯片硬件编码两路视频": "Main processor hardware-encodes both video streams", "同步单片机统一触发相机、打时间戳": "Sync microcontroller triggers the cameras and timestamps everything", "无线接收腕带和扭力扳手": "Wireless receiver for wrist bands and torque wrench", "安全芯片逐段签名，防篡改": "Secure chip signs every chunk against tampering", "256 GB 存储，约 50 Wh 电池，撑一个班次": "256 GB storage, ~50 Wh battery for a full shift", "手腕 IMU，记录手腕转动": "Wrist IMU for wrist rotation", "指尖压力片 ×3，记录接触时刻和握力": "3 fingertip pressure pads for contact timing and grip force", "戴在丁腈手套里面，不影响手感": "Worn under nitrile gloves, without changing the feel", "充电底座": "Charging dock", "放回即充电": "Charges as soon as it's docked", "网线自动上传，校验通过后才删除本地": "Auto-upload over Ethernet; local copy deleted only after verification", "指示灯显示上传进度": "Light shows upload progress", "双目视频": "Stereo video", "头部 IMU": "Head IMU", "语音（双轨）": "Audio (2 tracks)", "腕带 IMU + 指尖压力": "Wrist IMU + fingertip pressure", "扭力扳手": "Torque wrench", "扭矩 + 转角曲线": "Torque + angle curves", "同步误差": "Sync error", "目标低于 1 ms，每台出厂实测": "Target under 1 ms, measured on every unit", "01 · 硬件 · 在门店里怎么用": "01 · Hardware · In the shop", "技师照常干活，数据自己跑": "Technicians just work; the data takes care of itself", "从墙上的底座取下": "Take it off the wall dock", "设备满电，时钟已和底座对齐。": "Fully charged, clock already synced to the dock.", "长按 2 秒开始": "Hold 2 s to start", "震动一下、灯变绿，开始录制。": "A buzz and a green light: recording.", "看一眼工单二维码": "Glance at the work-order QR code", "录像自动绑定到这张工单的维修项目。": "The recording links itself to that job on the work order.", "下班放回底座": "Dock it at the end of the shift", "自动充电、上传，云端校验通过后清空本地。": "Charges and uploads; local storage clears once the cloud verifies it.", "语音 · 解说 + 异响": "Audio · narration + noises", "示意 · 本样本没有音频": "Illustration · no audio in this sample", "自采套件双麦分轨录制，语音识别后按时间对齐到动作段。": "Our kit records two mic tracks; transcripts are time-aligned to action segments.", "扭矩 · 扭矩 + 转角曲线": "Torque · torque + angle curves", "示意 · 本样本没有扭矩": "Illustration · no torque in this sample", "数据记录型扭力扳手按同一时钟写入，每条读数对应到一颗螺栓。": "A data-logging torque wrench writes on the same clock; each reading maps to one bolt.", "02 · 数据 · AI 处理": "02 · Data · AI processing", "AI 把原始数据变成有结构的标签": "AI turns raw streams into structured labels", "语义标注、三层动作切分、语音识别和 3D 手部重建，全部对齐到同一条时间轴。下面的画面、标签和切分来自 Demo 样本的真实计算；语音部分样本里没有，只是示意。": "Semantic labels, three-level action segmentation, speech recognition and 3D hand reconstruction all share one timeline. The frame, labels and segments below are real results on the demo sample; the sample has no audio, so the speech part is an illustration.", "语义标注": "Semantic labels", "已跑通": "Working", "每段动作标注动词、对象、工具和用手情况。": "Each action gets a verb, object, tool and which hands.", "语音识别": "Speech recognition", "规划中": "Planned", "“先把这颗卡扣撬松，别硬拉。”": "“Pry this clip loose first, don't yank it.”", "技师解说": "Technician narration", "时间戳对齐": "Timestamp-aligned", "示意": "Illustration", "解说和异响分轨转写，每句话带时间戳，挂到对应的动作段上。": "Narration and noises are transcribed per track; each sentence is timestamped and attached to its action segment.", "3D 手部重建": "3D hand reconstruction", "每只手 21 个关键点，米制 3D 坐标": "21 keypoints per hand, metric 3D", "逐帧三角化，缺帧补全单独标记": "Per-frame triangulation; gap-filled frames flagged", "在 Demo 里看 3D →": "See it in 3D in the demo →", "双目三角化得到真实距离，IMU 把手的位置换算到以头为中心的坐标系。": "Stereo triangulation gives true distances; the IMU puts hand positions in a head-centred frame.", "任务 / 子任务 / 原子动作": "Task / subtask / atomic action", "部分实现": "Partial", "任务": "Task", "子任务": "Subtask", "原子动作": "Atomic", "03 · 交付 · 基于 AWS 的数据链": "03 · Delivery · Data pipeline on AWS", "从工位到买家：采集、上传、处理、交付": "From repair bay to buyer: capture, upload, process, deliver", "每条数据都能追溯回原始画面、读数和处理步骤。下面如实标出每一步的进度。": "Every record traces back to its raw footage, readings and processing steps. Progress on each step is shown as it really stands.", "设备端": "On device", "硬件触发，两路相机同时曝光": "Hardware trigger: both cameras expose together", "统一时钟打时间戳，目标低于 1 ms": "One clock for timestamps, target under 1 ms", "每 1 分钟切一段，出故障最多丢 1 分钟": "1-minute chunks: a failure loses at most a minute", "腰包主机 · 本地 256 GB": "Belt pack · 256 GB local", "上传": "Upload", "底座 → AWS": "Dock → AWS", "设备证书登录，不在设备里存密码": "Device certificate auth, no passwords stored", "分块上传，断点续传": "Multipart, resumable upload", "云端校验签名，通过后才删除本地": "Cloud verifies signatures before local deletion", "处理": "Process", "云端流水线": "Cloud pipeline", "双目去畸变 + 3D 手部重建": "Stereo rectification + 3D hand reconstruction", "缺帧补全，补出来的帧单独标记": "Gap filling, with filled frames flagged", "IMU 头部姿态": "IMU head pose", "原子动作切分 + 语义标注，另一个 AI 独立复核": "Atomic segmentation + semantic labels, reviewed by a second AI", "工具识别": "Tool recognition", "多层质检": "Multi-level QA", "人脸和车牌脱敏": "Face and licence-plate blurring", "买家": "Buyer", "逐帧 JSON": "Per-frame JSON", "LeRobot、MCAP 格式": "LeRobot and MCAP formats", "按买家定制的数据包": "Buyer-specific bundles", "带签名的维修证据报告": "Signed repair-evidence reports", "「已跑通」指在本地对 Demo 样本跑通，还没有部署到 AWS；卡片底部的 AWS 服务是规划中的架构。": "“Working” means it runs locally on the demo sample; it is not yet deployed on AWS. The AWS services on each card are the planned architecture.", "04 · 用途 · 谁需要这些数据": "04 · Use · Who needs this data", "三类买家，三种用法": "Three buyers, three uses", "主要买家": "Primary buyer", "具身智能 / 机器人公司": "Embodied AI / robotics companies", "灵巧手和双臂机器人学机修操作：拧、拆、对位、用力。需要真实场景里带 3D 手部动作和力的示范。": "Dexterous and bimanual robots learning mechanical work: turning, removing, aligning, applying force. They need real-world demonstrations with 3D hand motion and force.", "关键数据：双手 3D 动作、指尖压力、扭矩曲线、原子动作标签 · 交付格式：LeRobot / MCAP": "Key data: 3D hand motion, fingertip pressure, torque curves, atomic action labels · formats: LeRobot / MCAP", "探索中": "Exploring", "保险公司": "Insurers", "核验理赔维修有没有做到位：该拧的螺栓是否按规范拧紧，维修前后状态如何，数据有没有被改过。": "Verifying claim repairs were done properly: bolts torqued to spec, condition before and after, and records that haven't been altered.", "关键数据：逐颗扭矩、维修前后画面、设备签名和时间戳": "Key data: per-bolt torque, before/after footage, device signatures and timestamps", "新技师培训、作业标准化、质检抽查，需要把好技师的操作拆成步骤。": "Training new technicians, standardising work and spot-checking quality means breaking good technicians' work into steps.", "关键数据：动作分段、步骤时长、扭矩达标率": "Key data: action segments, step durations, torque pass rate", "目前还没有签约客户，以上是我们判断的目标买家。": "We have no signed customers yet; these are the buyers we are targeting.", "为什么是机修": "Why mechanical repair", "机器人缺的不是视频，是带力和结果的视频": "Robots don't lack video. They lack video with force and outcomes", "螺栓拧到了多少扭矩、修完有没有返修，公开视频里都没有。机器人要学的是「做到位」，不只是「做过」。": "How much torque a bolt got, or whether the car came back, is never in public video. Robots need to learn to do the job right, not just to have done it.", "公开报道里，国内双目第一视角分包约每小时 ¥40–50，海外平台每个合格小时约 $12–20，并且还在下降。只卖画面，很难长期有溢价。": "Public reports put stereo first-person subcontracting in China at about ¥40–50 an hour, and overseas platforms at about $12–20 per accepted hour, and prices are still falling. Footage alone is hard to sell at a premium for long.", "逐颗螺栓的扭矩和转角曲线、指尖接触和握力、技师口述、维修结果和返修记录，按同一时钟对齐，再加上门店现场的采集准入，这些是别人很难补齐的部分。": "Per-bolt torque and angle curves, fingertip contact and grip, technician narration, repair outcomes and comebacks, aligned on one clock, plus on-site access in shops: the parts others find hard to fill in.", "02 · 数据 · 真实数据样例": "02 · Data · Real-data sample", "戴上之后输出什么：一段 12 分钟的拆车头作业": "What the kit outputs: a 12-minute front-end teardown", "02 · 数据 · 动作分段（仅凭画面）": "02 · Data · Action segments (from video only)", "03 · 交付 · 数据包": "03 · Delivery · Data bundle", "数据链": "Data pipeline", "AI 处理": "AI processing", "© 2026 修迹 Fixtrace（暂定名）· 原型演示，2026-12-13": "© 2026 Fixtrace (working name) · prototype demo, 2026-12-13", "首屏、硬件和门店场景图为 AI 生成的概念图，不是实物照片；硬件仍在设计中，参数为设计目标。": "The hero, hardware and shop images are AI-generated concepts, not photos; the hardware is still being designed and specs are design targets.", "采集套件概念图": "Capture kit concept image", "操作分镜概念图": "Storyboard concept image", "Demo 画面：拧松散热器和框架的连接螺栓": "Demo frame: loosening the radiator-to-carrier bolts", "下方 Demo 的实测结果": "Measured results from the demo below"});
+Object.assign(ZH_EN, {"维修证据报告": "Repair-evidence report", "左前轮螺栓 ×5": "Front-left wheel bolts ×5", "✓ 扭矩达标": "✓ Torque in spec", "卡钳支架螺栓 ×2": "Caliper bracket bolts ×2", "维修前 / 后画面": "Before / after footage", "已附": "Attached", "设备签名": "Device signature", "✓ 校验通过": "✓ Verified", "标准作业：更换刹车片": "Standard job: brake pad replacement", "拆轮胎": "Remove wheel", "拆卡钳": "Remove caliper", "更换刹车片": "Replace pads", "扭矩紧固": "Torque to spec", "复检": "Final check"});
 let LANG = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("fx_lang") || "en") === "zh" ? "zh" : "en";
 const T = (en, zh) => LANG === "en" ? en : zh;
-const I18N_ATTRS = ["title", "aria-label"];
+const I18N_ATTRS = ["title", "aria-label", "alt"];
 const i18nNodes = [];   // [textNode, original zh]
 (function collect() {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: (n) =>
@@ -379,7 +658,7 @@ function applyStatic() {
     if (LANG === "zh") { n.nodeValue = zh; continue; }
     const m = zh.match(/^(\s*)([\s\S]*?)(\s*)$/); n.nodeValue = m[1] + ZH_EN[m[2]] + m[3];
   }
-  document.querySelectorAll("[data-zh_title],[data-zh_arialabel]").forEach((el) => I18N_ATTRS.forEach((a) => {
+  document.querySelectorAll("[data-zh_title],[data-zh_arialabel],[data-zh_alt]").forEach((el) => I18N_ATTRS.forEach((a) => {
     const zh = el.dataset["zh_" + a.replace("-", "")]; if (zh) el.setAttribute(a, LANG === "en" ? ZH_EN[zh] : zh); }));
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
   document.title = T("Fixtrace · Multimodal data from real repair bays", "修迹 Fixtrace · 汽修现场的多模态数据");
@@ -416,62 +695,117 @@ const wristDist = (a) => a ? Math.hypot(a[0], a[1], a[2]) / 1000 : null;
 const gl = $("gl"), gpane = $("gpane");
 const renderer = new THREE.WebGLRenderer({canvas: gl, antialias: true});
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-const scene = new THREE.Scene(); scene.background = new THREE.Color("#0E1014");
+const BG3 = new THREE.Color("#0B0D11");
+const scene = new THREE.Scene(); scene.background = BG3; scene.fog = new THREE.Fog(0x0B0D11, 0.9, 2.4);
 const cam = new THREE.PerspectiveCamera(45, 1.6, 0.01, 20);
 const controls = new THREE.OrbitControls(cam, gl); controls.enableDamping = true;
 const TARGET = new THREE.Vector3(0, -0.28, -0.38);
-const grid = new THREE.GridHelper(1.6, 16, 0x555B66, 0x2A2F38); grid.position.set(0, -0.75, -0.4); scene.add(grid);
-// head: sphere + view direction cone
+// lights
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0b0d11, 0.8));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(0.6, 1, 0.8); scene.add(key);
+const rim = new THREE.DirectionalLight(0x00E08A, 0.4); rim.position.set(-0.8, 0.3, -1); scene.add(rim);
+// floor: soft disc + fine grid (10 cm cells)
+const floorY = -0.75;
+const disc = new THREE.Mesh(new THREE.CircleGeometry(0.85, 64), new THREE.MeshBasicMaterial({color: 0x14171d}));
+disc.rotation.x = -Math.PI / 2; disc.position.set(0, floorY - 0.002, -0.4); scene.add(disc);
+const grid = new THREE.GridHelper(1.6, 16, 0x3a404c, 0x23272f); grid.position.set(0, floorY, -0.4); scene.add(grid);
+// head: stylised stereo headset + field-of-view cone
 const headG = new THREE.Group(); scene.add(headG);
-headG.add(new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 12), new THREE.MeshBasicMaterial({color: 0xffffff, wireframe: true})));
-const fr = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.07, 4, 1, true), new THREE.MeshBasicMaterial({color: 0xffffff, wireframe: true, transparent: true, opacity: .5}));
-fr.rotation.x = Math.PI / 2; fr.position.z = -0.06; headG.add(fr);
-// axis labels via small lines
-const axes = new THREE.Group(); scene.add(axes);
-function axis(to, c) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), to]); axes.add(new THREE.Line(g, new THREE.LineBasicMaterial({color: c}))); }
-axis(new THREE.Vector3(0, 0, -0.15), 0x8A90A0); axis(new THREE.Vector3(0, 0.15, 0), 0x8A90A0);
-// hands
+const bandM = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.007, 8, 48), new THREE.MeshStandardMaterial({color: 0x1a1d24, roughness: .9}));
+bandM.rotation.x = Math.PI / 2; bandM.position.z = 0.062; headG.add(bandM);
+const barM = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.026, 0.024), new THREE.MeshStandardMaterial({color: 0x2f343e, roughness: .5, metalness: .35}));
+barM.position.z = -0.012; headG.add(barM);
+for (const x of [-0.035, 0.035]) {
+  const l = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.008, 24), new THREE.MeshStandardMaterial({color: 0x05070a, roughness: .15, metalness: .9}));
+  l.rotation.x = Math.PI / 2; l.position.set(x, 0, -0.027); headG.add(l);
+}
+const led = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 8, 8), new THREE.MeshBasicMaterial({color: 0x00E08A})); led.position.set(0.012, 0.005, -0.025); headG.add(led);
+const fovM = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 4, 1, true), new THREE.MeshBasicMaterial({color: 0x00E08A, transparent: true, opacity: .035, side: THREE.DoubleSide, depthWrite: false}));
+fovM.rotation.set(Math.PI / 2, 0, Math.PI / 4); fovM.position.z = -0.14; headG.add(fovM);
+const fovE = new THREE.LineSegments(new THREE.EdgesGeometry(fovM.geometry), new THREE.LineBasicMaterial({color: 0x00E08A, transparent: true, opacity: .16}));
+fovE.rotation.copy(fovM.rotation); fovE.position.copy(fovM.position); headG.add(fovE);
+// hands: shaded joints, bones, palm, floor shadow, fading trails
+const JOINT_G = new THREE.SphereGeometry(1, 16, 12), BONE_G = new THREE.CylinderGeometry(1, 1, 1, 10);
+const TIPS = new Set([4, 8, 12, 16, 20]), PALM = [[0, 1, 5], [0, 5, 9], [0, 9, 13], [0, 13, 17]], TR_MAX = 160;
+const UP = new THREE.Vector3(0, 1, 0), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _d = new THREE.Vector3(), _c = new THREE.Color();
+function mkTrail(op) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(TR_MAX * 3), 3));
+  g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(TR_MAX * 3), 3));
+  g.setDrawRange(0, 0);
+  return new THREE.Line(g, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: op}));
+}
 function mkHand(c) {
   const g = new THREE.Group(); scene.add(g);
-  const pts = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({color: c, size: 0.016}));
-  pts.geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(63), 3)); g.add(pts);
-  const bones = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: c}));
-  bones.geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BONES.length * 6), 3)); g.add(bones);
-  const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: c, transparent: true, opacity: .55}));
-  g.add(trail);
-  const tip = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: c, transparent: true, opacity: .25}));
-  g.add(tip);
-  [pts, bones, trail, tip].forEach((o) => o.frustumCulled = false);
-  return {g, pts, bones, trail, tip};
+  const col = new THREE.Color(c);
+  const jm = new THREE.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: .35, roughness: .35, metalness: .1, transparent: true});
+  const bm = new THREE.MeshStandardMaterial({color: col.clone().lerp(new THREE.Color(0xffffff), .2), emissive: col, emissiveIntensity: .18, roughness: .5, transparent: true, opacity: .9});
+  const joints = new THREE.InstancedMesh(JOINT_G, jm, 21), bones = new THREE.InstancedMesh(BONE_G, bm, BONES.length);
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(PALM.length * 9), 3));
+  const palm = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false}));
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.035, 24), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .2, depthWrite: false}));
+  shadow.rotation.x = -Math.PI / 2;
+  const trail = mkTrail(.95), tip = mkTrail(.5);
+  [joints, bones, palm, shadow, trail, tip].forEach((o) => { o.frustumCulled = false; g.add(o); });
+  return {g, col, jm, bm, joints, bones, palm, shadow, trail, tip};
 }
 const H = {L: mkHand(COL.L), R: mkHand(COL.R)};
+let VIEW = "orbit", followInit = false;
+const _goal = new THREE.Vector3(), _dv = new THREE.Vector3();
+// keep both hands in frame: glide the orbit target (and camera with it) toward the hands
+function follow(f) {
+  if (VIEW === "ego" || !f) return;
+  let n = 0; _goal.set(0, 0, 0);
+  for (const s of ["L", "R"]) { const a = hand3(f, s); if (a) { _goal.add(P3(a, 9)); n++; } }
+  if (!n) return;
+  _goal.divideScalar(n); _goal.y = Math.max(_goal.y, floorY + 0.15);
+  _dv.subVectors(_goal, controls.target).multiplyScalar(followInit ? 0.06 : 1); followInit = true;
+  controls.target.add(_dv); cam.position.add(_dv);
+}
 function setView(v) {
   document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"));
   const P = {orbit: [0.32, 0.05, 0.12], top: [0.001, 0.55, -0.38], side: [0.6, -0.25, -0.38], ego: [0, 0.02, 0.06]}[v];
-  headG.visible = axes.visible = v !== "ego";
-  cam.position.set(...P); controls.target.copy(v === "ego" ? new THREE.Vector3(0, -0.35, -0.5) : TARGET); controls.update();
+  headG.visible = v !== "ego"; VIEW = v;
+  if (v === "ego") { cam.position.set(...P); controls.target.set(0, -0.35, -0.5); }
+  else { const base = controls.target.clone(); if (!followInit) base.copy(TARGET); cam.position.set(...P).sub(TARGET).add(base); controls.target.copy(base); }
+  controls.update();
 }
 document.querySelectorAll(".views button").forEach((b) => b.onclick = () => setView(b.dataset.v));
 setView("orbit");
 function resize3() { const w = gpane.clientWidth, h = gpane.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 const ro3 = new ResizeObserver(resize3); ro3.observe(gpane);
 
+function fadeLine(line, pts, col) {
+  const n = Math.min(pts.length, TR_MAX), off = pts.length - n, pa = line.geometry.attributes.position.array, ca = line.geometry.attributes.color.array;
+  for (let i = 0; i < n; i++) {
+    const v = pts[off + i]; pa[i * 3] = v.x; pa[i * 3 + 1] = v.y; pa[i * 3 + 2] = v.z;
+    _c.copy(BG3).lerp(col, n > 1 ? Math.pow(i / (n - 1), 1.4) : 1); ca[i * 3] = _c.r; ca[i * 3 + 1] = _c.g; ca[i * 3 + 2] = _c.b;
+  }
+  line.geometry.attributes.position.needsUpdate = true; line.geometry.attributes.color.needsUpdate = true; line.geometry.setDrawRange(0, n);
+}
 function updateHand(s, f, k) {
   const h = H[s], a = hand3(f, s);
-  h.pts.visible = h.bones.visible = !!a;
+  h.joints.visible = h.bones.visible = h.palm.visible = h.shadow.visible = !!a;
   if (a) {
-    const op = srcOf(f, s) === 2 ? 0.35 : 1;
-    for (const m of [h.pts.material, h.bones.material]) { m.transparent = op < 1; m.opacity = op; }
-    const p = h.pts.geometry.attributes.position.array;
-    for (let i = 0; i < 21; i++) { const v = P3(a, i); p[i * 3] = v.x; p[i * 3 + 1] = v.y; p[i * 3 + 2] = v.z; }
-    h.pts.geometry.attributes.position.needsUpdate = true;
-    const b = h.bones.geometry.attributes.position.array;
-    BONES.forEach(([u, w], j) => { for (let c = 0; c < 3; c++) { b[j * 6 + c] = p[u * 3 + c]; b[j * 6 + 3 + c] = p[w * 3 + c]; } });
-    h.bones.geometry.attributes.position.needsUpdate = true;
+    const op = srcOf(f, s) === 2 ? 0.3 : 1;
+    h.jm.opacity = op; h.bm.opacity = 0.9 * op; h.palm.material.opacity = 0.16 * op; h.shadow.material.opacity = 0.2 * op;
+    const P = []; for (let i = 0; i < 21; i++) P.push(P3(a, i));
+    P.forEach((v, i) => { const r = i === 0 ? 0.009 : TIPS.has(i) ? 0.0075 : 0.0055; _m.compose(v, _q.identity(), _s.set(r, r, r)); h.joints.setMatrixAt(i, _m); });
+    h.joints.instanceMatrix.needsUpdate = true;
+    BONES.forEach(([u, w], j) => {
+      _d.subVectors(P[w], P[u]); const L = _d.length() || 1e-6;
+      _p.addVectors(P[u], P[w]).multiplyScalar(.5); _q.setFromUnitVectors(UP, _d.divideScalar(L));
+      _m.compose(_p, _q, _s.set(0.0032, L, 0.0032)); h.bones.setMatrixAt(j, _m);
+    });
+    h.bones.instanceMatrix.needsUpdate = true;
+    const pa = h.palm.geometry.attributes.position.array;
+    PALM.forEach((t, j) => t.forEach((i, m) => { const o = (j * 3 + m) * 3; pa[o] = P[i].x; pa[o + 1] = P[i].y; pa[o + 2] = P[i].z; }));
+    h.palm.geometry.attributes.position.needsUpdate = true;
+    h.shadow.position.set(P[0].x, floorY + 0.001, P[0].z);
   }
-  const n = trailSec * 10, W = [], T = [];
-  for (let j = Math.max(0, k - n); j <= k; j++) { const q = hand3(FR[j], s); if (q) { W.push(P3(q, 0)); T.push(P3(q, 8)); } }
-  h.trail.geometry.setFromPoints(W); h.tip.geometry.setFromPoints(T);
+  const n = trailSec * 10, Wr = [], Tp = [];
+  for (let j = Math.max(0, k - n); j <= k; j++) { const q = hand3(FR[j], s); if (q) { Wr.push(P3(q, 0)); Tp.push(P3(q, 8)); } }
+  fadeLine(h.trail, Wr, h.col); fadeLine(h.tip, Tp, h.col);
 }
 function updateHead(f) { headG.rotation.set(-f[1] * Math.PI / 180, 0, -f[2] * Math.PI / 180, "XYZ"); }
 
@@ -620,7 +954,49 @@ function drawIMU(cid, vid_, k, field, lo, hi) {
   const v = FR[k][field];
   $(vid_).innerHTML = ["x", "y", "z"].map((n, a) => `<i style="color:${AX_C[a]}">${n}</i> ${v[a].toFixed(2)}`).join("&nbsp;&nbsp;");
 }
-function imu(k) { drawIMU("accC", "accV", k, 3, -15, 15); drawIMU("gyrC", "gyrV", k, 4, -3, 3); }
+// illustrative torque / audio (示意): generated from the real action segments, NOT measured
+let SYN = null;
+const hsh = (n) => { n = Math.sin(n * 12.9898) * 43758.5453; return n - Math.floor(n); };
+function buildSyn() {
+  if (!SEG || !FR.length) return null;
+  const N = FR.length, tq = new Float32Array(N), au = new Float32Array(N);
+  for (const g of SEG.segments) {
+    const a = Math.round(g.start_s * 10), b = Math.min(N, Math.round(g.end_s * 10));
+    const tool = g.tool && g.tool !== "徒手" && g.tool !== "无";
+    if (/拧松|拧紧/.test(g.verb) && tool) {
+      const peak = 25 + 35 * hsh(g.id), per = 30;
+      for (let j = a; j < b; j++) { const ph = (j - a) % per; tq[j] = ph < 8 ? peak * Math.pow(ph / 8, 1.6) * (0.92 + 0.08 * hsh(j)) : ph < 20 ? 3 + 1.5 * hsh(j) : 0; }
+    }
+    for (let j = a; j < b; j++) au[j] = 0.05 + (tool ? 0.2 : 0.05) * hsh(j * 1.7) + (tq[j] > 2 && tq[j] < 6 ? 0.4 * hsh(j * 3.1) : 0) + (tq[j] > 6 ? 0.1 : 0);
+  }
+  return {tq, au};
+}
+function drawSyn(cid, vid_, k, arr, hi, bars) {
+  const c = $(cid), g = c.getContext("2d"), W = c.clientWidth, Hh = c.clientHeight, d = devicePixelRatio || 1;
+  if (c.width !== Math.round(W * d) || c.height !== Math.round(Hh * d)) { c.width = W * d; c.height = Hh * d; }
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, Hh);
+  const back = 80, fwd = 20, X = (j) => (j - (k - back)) / (back + fwd) * W, j0 = Math.max(0, k - back), j1 = Math.min(arr.length - 1, k + fwd);
+  g.strokeStyle = "#2A2F38"; g.lineWidth = 1;
+  if (bars) {
+    const mid = Hh / 2; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    g.fillStyle = "#E0A100"; const bw = Math.max(1, W / (back + fwd) * 0.55);
+    for (let j = j0; j <= j1; j++) { const a = Math.min(1, arr[j] / hi) * (Hh / 2 - 4); g.fillRect(X(j) - bw / 2, mid - a, bw, 2 * a); }
+  } else {
+    const Y = (v) => Hh - 4 - Math.min(1, v / hi) * (Hh - 12);
+    g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(W, Y(0)); g.stroke();
+    g.beginPath(); g.moveTo(X(j0), Y(0)); for (let j = j0; j <= j1; j++) g.lineTo(X(j), Y(arr[j])); g.lineTo(X(j1), Y(0)); g.closePath();
+    g.fillStyle = "rgba(224,161,0,.16)"; g.fill();
+    g.strokeStyle = "#E0A100"; g.lineWidth = 1.6; g.beginPath(); for (let j = j0; j <= j1; j++) j === j0 ? g.moveTo(X(j), Y(arr[j])) : g.lineTo(X(j), Y(arr[j])); g.stroke();
+  }
+  g.fillStyle = "rgba(14,16,20,.55)"; g.fillRect(X(k), 0, W - X(k), Hh);
+  g.fillStyle = "#00E08A"; g.fillRect(X(k) - 1, 0, 2, Hh);
+  if (vid_) $(vid_).textContent = bars ? "" : `${arr[k].toFixed(1)} N·m`;
+}
+function imu(k) {
+  drawIMU("accC", "accV", k, 3, -15, 15); drawIMU("gyrC", "gyrV", k, 4, -3, 3);
+  if (!SYN) SYN = buildSyn();
+  if (SYN) { drawSyn("tqC", "tqV", k, SYN.tq, 65, false); drawSyn("auC", null, k, SYN.au, 0.7, true); }
+}
 
 /* ---------- AI voice-over: browser speech synthesis reads each segment label ---------- */
 // on by default (speech starts after the viewer's first click, e.g. Play); voice language independent of page language
@@ -650,11 +1026,20 @@ if (TTS.ok) { const load = () => { TTS.voices = speechSynthesis.getVoices(); tts
 else { TTS.on = false; $("tts").disabled = true; }
 // A segment is always read to the end (all chosen languages). If the picture moves on meanwhile,
 // only the latest segment is kept and read next, so the voice lags by at most one segment.
-function ttsStop() { TTS.next = null; TTS.busy = false; TTS.gen = (TTS.gen || 0) + 1; if (TTS.ok) speechSynthesis.cancel(); }
+// Only one tab speaks at a time: a tab that starts speaking tells the others to stop.
+const TTS_TAB = Math.random().toString(36).slice(2);
+const ttsBus = "BroadcastChannel" in window ? new BroadcastChannel("fx_tts") : null;
+if (ttsBus) ttsBus.onmessage = (e) => { if (e.data && e.data.speaking && e.data.tab !== TTS_TAB) ttsStop(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) ttsStop(); });
+function ttsStop() { TTS.next = null; TTS.busy = false; TTS.gen = (TTS.gen || 0) + 1; TTS.cancelAt = performance.now(); if (TTS.ok) speechSynthesis.cancel(); }
 function say(g, now) {
-  if (!TTS.on || !TTS.ok || !g) return;
+  if (!TTS.on || !TTS.ok || !g || document.hidden) return;
   if (now) ttsStop();
   if (TTS.busy) { TTS.next = g; return; }
+  // Chrome on macOS can keep playing a cancelled utterance if a new one starts at once: wait a moment after a stop
+  const wait = TTS.cancelAt ? 80 - (performance.now() - TTS.cancelAt) : 0;
+  if (wait > 0) { TTS.busy = true; const gen0 = TTS.gen; setTimeout(() => { if (gen0 === TTS.gen) { TTS.busy = false; TTS.cancelAt = 0; say(g); } }, wait); return; }
+  if (ttsBus) ttsBus.postMessage({speaking: true, tab: TTS_TAB});
   TTS.busy = true; const gen = TTS.gen = (TTS.gen || 0) + 1;
   const ls = ttsLangs();
   ls.forEach((l, i) => {
@@ -684,11 +1069,8 @@ ttsUI();
 vid.addEventListener("pause", ttsStop);
 vid.addEventListener("play", () => { if (TTS.on) say(segAt(vid.currentTime), true); });
 vid.addEventListener("seeking", ttsStop);
+vid.addEventListener("seeked", () => { if (TTS.on && !vid.paused) say(segAt(vid.currentTime), true); });
 
-/* ---------- cover background clip ---------- */
-const bgv = $("bgv"), BG_A = 160, BG_B = 200;
-bgv.addEventListener("loadedmetadata", () => { bgv.currentTime = BG_A; bgv.play().catch(() => {}); });
-bgv.addEventListener("timeupdate", () => { if (bgv.currentTime > BG_B || bgv.currentTime < BG_A - 1) bgv.currentTime = BG_A; });
 
 /* ---------- HUD ---------- */
 const cm = (v) => v == null ? "-" : `${Math.round(v * 100)}<small>cm</small>`;
@@ -705,6 +1087,7 @@ function hud(k) {
 /* ---------- loop ---------- */
 let lastK = -1;
 function frame() {
+  if (D) try { follow(FR[idx(vid.currentTime)]); } catch (e) { console.error(e); }
   controls.update();
   if (D) {
     const k = idx(vid.currentTime);
@@ -748,11 +1131,52 @@ const CHf = () => [
    code: `{"t": 12.4, "speaker": "tech",\n "text": "<span class=demo>${T("Pry this clip loose first, don't yank it", "先把这颗卡扣撬松，别硬拉")}</span>",\n "events": [{"t": 15.1, "type": "<span class=demo>clip_release</span>"}]}`},
   {c: "#E0A100", n: ["True tool identity + readings", "工具真实身份 + 读数"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["Bluetooth or RFID tags on tools log pick-up and put-down; torque-wrench and multimeter readings are written on the same clock, giving ground truth for tool recognition.", "工具贴蓝牙或 RFID 标签，记录拿起和放下的时刻；扭力扳手和万用表读数按同一时钟写入，给工具识别提供真值。"],
    code: `{"t": 31.0, "tool_id": "<span class=demo>TW-02</span>",\n "type": "torque_wrench",\n "torque_nm": <span class=demo>34.2</span>, "angle_deg": <span class=demo>0</span>,\n "hand": "R"}`},
-  {c: "#E0A100", n: ["Vehicle diagnostics", "车辆诊断数据"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["VIN, mileage, fault codes and freeze frames, live data before and after the repair, exported from OBD or the shop scan tool and aligned with the video.", "VIN、里程、故障码和冻结帧、维修前后的实时数据流，从 OBD 或门店诊断仪导出，和视频对齐。"],
-   code: `{"vin": "<span class=demo>WBA...</span>", "odometer_km": <span class=demo>86210</span>,\n "dtc_before": ["<span class=demo>P0301</span>"],\n "dtc_after": [], "live": {"rpm": <span class=demo>780</span>}}`},
+  {c: "#E0A100", n: ["Wrist bands: wrist IMU + fingertip pressure", "腕带：手腕 IMU + 指尖压力"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["Worn under the nitrile glove: the wrist IMU logs wrist rotation and the fingertip pads log contact and grip force, on the same clock as the cameras. Vehicle diagnostics are optional context, read once before and after the job.", "戴在丁腈手套里面：手腕 IMU 记录转动，指尖压力片记录接触时刻和握力，和相机同一个时钟。车辆诊断数据只作为背景，作业前后各读一次。"],
+   code: `{"t": 31.02, "hand": "R",\n "wrist_gyro": [<span class=demo>0.1, -2.4, 0.3</span>],\n "tip_kpa": [<span class=demo>38, 52, 11</span>]}`},
 ];
+/* small visual on top of each bundle card: real data where we have it, otherwise marked */
+const cp = (t, cls = "") => `<span class="cp ${cls}">${t}</span>`;
+function bvis(i) {
+  const W = 300, Hh = 120;
+  if (i === 0) return `<div class="bv"><img src="img/frame_seg28.jpg" alt="">${cp(T("Real · left view, rectified", "真实 · 左目，已去畸变"))}</div>`;
+  if (i === 1) {
+    if (!FR.length) return `<div class="bv"></div>`;
+    const a = 3600, b = 3900, X = (j) => (j - a) / (b - a) * W, Y = (v) => Hh / 2 - Math.max(-2.5, Math.min(2.5, v)) / 2.5 * (Hh / 2 - 10);
+    const lines = [0, 1, 2].map((ax) => `<polyline fill="none" stroke="${AX_C[ax]}" stroke-width="1.3" points="${Array.from({length: b - a}, (_, n) => `${X(a + n).toFixed(1)},${Y(FR[a + n][4][ax]).toFixed(1)}`).join(" ")}"/>`).join("");
+    return `<div class="bv"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${Hh / 2}" y2="${Hh / 2}" stroke="#2A2F38"/>${lines}</svg>${cp(T("Real · head gyro, 30 s", "真实 · 头部角速度，30 秒"))}</div>`;
+  }
+  if (i === 2) {
+    if (!FR.length) return `<div class="bv"></div>`;
+    let j = 3700; while (j < FR.length - 1 && !(FR[j][5] && FR[j][5][1] && !FR[j][5][3] && FR[j][6] && FR[j][6][1] && !FR[j][6][3])) j++;
+    const f = FR[j], pts = {L: f[5][1], R: f[6][1]}, all = [];
+    for (const s of ["L", "R"]) for (let q = 0; q < 21; q++) all.push([-pts[s][q * 3 + 1], pts[s][q * 3 + 2]]);
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const sc = Math.min((W - 40) / (x1 - x0 || 1), (Hh - 24) / (y1 - y0 || 1)), ox = (W - (x1 - x0) * sc) / 2, oy = (Hh - (y1 - y0) * sc) / 2;
+    const pr = (p) => [ox + (p[0] - x0) * sc, Hh - oy - (p[1] - y0) * sc];
+    let svg = "";
+    for (const s of ["L", "R"]) {
+      const P = Array.from({length: 21}, (_, q) => pr([-pts[s][q * 3 + 1], pts[s][q * 3 + 2]])), c = COL[s];
+      svg += BONES.map(([u, w]) => `<line x1="${P[u][0].toFixed(1)}" y1="${P[u][1].toFixed(1)}" x2="${P[w][0].toFixed(1)}" y2="${P[w][1].toFixed(1)}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`).join("");
+      svg += P.map((p, q) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${q % 4 === 0 && q ? 3 : 2.2}" fill="${c}"/>`).join("");
+    }
+    return `<div class="bv"><svg viewBox="0 0 ${W} ${Hh}">${svg}</svg>${cp(T(`Real · both hands, front view, ${fmt(j / 10)}`, `真实 · 双手正视，${fmt(j / 10)}`))}</div>`;
+  }
+  if (i === 3) {
+    let s = 7, p = ""; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let n = 0; n < 90; n++) { const env = 0.2 + 0.8 * Math.abs(Math.sin(n / 90 * Math.PI * 3)), a = Math.max(1, (0.15 + 0.85 * r()) * env * 46), x = (n + 0.5) * W / 90; p += `M${x.toFixed(1)} ${(60 - a).toFixed(1)}V${(60 + a).toFixed(1)}`; }
+    return `<div class="bv demo"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><path d="${p}" stroke="#E0A100" stroke-width="1.8" stroke-linecap="round"/></svg>${cp(T("Illustration", "示意"), "dm")}</div>`;
+  }
+  if (i === 4) {
+    const y = (v) => (Hh - 14 - v / 40 * (Hh - 34)).toFixed(1); let p = `M0 ${y(0)}`;
+    for (const [a, b, v] of [[30, 100, 34], [130, 200, 33.6], [230, 290, 34.3]]) { p += `L${a} ${y(0)}`; for (let x = a; x <= b; x += 3) p += `L${x} ${y(v * Math.pow((x - a) / (b - a), 1.7))}`; p += `L${b + 4} ${y(0)}`; }
+    p += `L${W} ${y(0)}`;
+    const tags = [[30, "TW-02"], [130, "TW-02"], [230, "TW-02"]].map(([x, t]) => `<text x="${x}" y="${Hh - 3}" fill="#8A90A0" font-size="9" font-family="monospace">${t}</text>`).join("");
+    return `<div class="bv demo"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${y(34)}" y2="${y(34)}" stroke="#E0A100" stroke-dasharray="4 4" opacity=".5"/><path d="${p}" fill="rgba(224,161,0,.15)" stroke="#E0A100" stroke-width="1.6"/>${tags}</svg>${cp(T("Illustration", "示意"), "dm")}</div>`;
+  }
+  return `<div class="bv kitcrop">${cp(T("Concept image", "概念图"))}</div>`;
+}
 function renderBundle() {
-  $("bgrid").innerHTML = CHf().map((c) => `<div class="ch" style="--c:${c.c}"><span class="st ${c.st === "calc" ? "calc" : c.st === "need" ? "need" : ""}">${T(...c.sl)}</span><h3>${T(...c.n)}</h3><p>${T(...c.p)}</p>${c.code ? `<pre>${c.code}</pre><span class="lbl">${T("Format illustration; yellow values are not real data", "格式示意，黄色数值非真实数据")}</span>` : ""}</div>`).join("");
+  $("bgrid").innerHTML = CHf().map((c, i) => `<div class="ch" style="--c:${c.c}">${bvis(i)}<span class="st ${c.st === "calc" ? "calc" : c.st === "need" ? "need" : ""}">${T(...c.sl)}</span><h3>${T(...c.n)}</h3><p>${T(...c.p)}</p>${c.code ? `<pre>${c.code}</pre><span class="lbl">${T("Format illustration; yellow values are not real data", "格式示意，黄色数值非真实数据")}</span>` : ""}</div>`).join("");
 }
 const ho = (s, m, g) => s.fill.holdout[g][m].median;
 function fillFigs(s) {
@@ -810,6 +1234,77 @@ function renderQuality() {
   } catch (e) { $("load").textContent = location.protocol === "file:" ? T("Data failed to load: browsers block pages opened from disk from reading data files. Open it through a local server (e.g. http://127.0.0.1:18231/).", "数据加载失败：浏览器不允许直接双击打开的页面读取数据文件，请通过本地服务器打开（例如 http://127.0.0.1:18231/）") : T("Data failed to load: ", "数据加载失败：") + e.message; }
 })();
 }
+</script>
+<script>
+{
+const $$ = (s) => document.querySelectorAll(s);
+const $i = (id) => document.getElementById(id);
+
+/* ---------- kit hotspots ---------- */
+const kitOn = (k) => $$("#kit [data-k]").forEach((e) => e.classList.toggle("on", e.dataset.k === k));
+$$("#kit [data-k]").forEach((e) => ["mouseenter", "focus", "click"].forEach((ev) => e.addEventListener(ev, () => kitOn(e.dataset.k))));
+kitOn("0");
+
+/* ---------- illustrative waveforms (示意) ---------- */
+const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+function wave(id, n, seed) {
+  const el = $i(id); if (!el) return;
+  const [, , W, H] = el.getAttribute("viewBox").split(" ").map(Number), r = rnd(seed);
+  let p = "";
+  for (let i = 0; i < n; i++) {
+    const env = 0.2 + 0.8 * Math.abs(Math.sin(i / n * Math.PI * 3.3)), a = Math.max(1, (0.15 + 0.85 * r()) * env * H * 0.46), x = (i + 0.5) * W / n;
+    p += `M${x.toFixed(1)} ${(H / 2 - a).toFixed(1)}V${(H / 2 + a).toFixed(1)}`;
+  }
+  el.innerHTML = `<path d="${p}" stroke="#E0A100" stroke-width="${(W / n * 0.5).toFixed(2)}" stroke-linecap="round" opacity=".85"/>`;
+}
+wave("wf", 140, 7); wave("wf2", 70, 11);
+(function torque() {
+  const el = $i("tq"); if (!el) return;
+  const W = 600, H = 64, y = (v) => (H - 6 - v / 40 * (H - 12)).toFixed(1);
+  let p = `M0 ${y(0)}`;
+  for (const [a, b, v] of [[50, 140, 34.5], [210, 300, 34.2], [370, 460, 34.8]]) {
+    p += `L${a} ${y(0)}`;
+    for (let x = a; x <= b; x += 3) p += `L${x} ${y(v * Math.pow((x - a) / (b - a), 1.7))}`;
+    p += `L${b + 5} ${y(0)}`;
+  }
+  p += `L${W} ${y(0)}`;
+  el.innerHTML = `<line x1="0" x2="${W}" y1="${y(34)}" y2="${y(34)}" stroke="#E0A100" stroke-dasharray="4 4" opacity=".5"/><path d="${p}" fill="none" stroke="#E0A100" stroke-width="2"/>`;
+})();
+
+/* ---------- AI section: real segments ---------- */
+const VC = {"拧松螺栓/螺丝": "#00E08A", "拧紧螺栓/螺丝": "#00A866", "拆卸卡扣/卡子": "#4FB3FF", "拔插接头/线束": "#2F7FD0", "撬开": "#8FD3FF",
+  "取下部件": "#B98CFF", "搬运部件": "#9068D8", "放置部件": "#7A55B8", "拿取工具": "#E0A100", "放下/更换工具": "#B88400",
+  "检查/查看": "#F7F7F4", "清洁": "#FF8A65", "走动/调整位置": "#555B66", "无操作/等待": "#3A3F4A", "其他": "#8A90A0"};
+const f2 = (t) => String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+let S = null, SE = null;
+function renderAI() {
+  if (!S) return;
+  const segs = S.segments, dur = segs[segs.length - 1].end_s, en = LANG === "en" && SE;
+  const fld = (g, k) => en && SE.segments[g.id] && SE.segments[g.id][k] != null ? SE.segments[g.id][k] : g[k];
+  const vb = (v) => en ? SE.verbs[v] || v : v;
+  const hd = (x) => en ? SE.hands[x] || x : x;
+  $i("hTask").textContent = T(`Task: front-end teardown · ${f2(dur)}`, `任务：拆卸车头前部 · ${f2(dur)}`);
+  $i("hSub").textContent = T("Subtask layer not built yet, e.g. remove bumper → radiator support → fan shroud · illustration", "子任务层级尚未实现，例如：拆保险杠 → 拆水箱框架 → 拆风扇导风罩 · 示意");
+  $i("hAtom").innerHTML = segs.map((g) => `<i style="flex:${g.end_s - g.start_s};--c:${VC[g.verb] || "#8A90A0"}" data-t="${g.start_s}" title="${f2(g.start_s)}–${f2(g.end_s)} · ${esc(vb(g.verb))} · ${esc(fld(g, "label"))}"></i>`).join("");
+  $i("hAx").innerHTML = [0, .25, .5, .75, 1].map((q) => `<span>${f2(q * dur)}</span>`).join("");
+  const tot = {}; segs.forEach((g) => tot[g.verb] = (tot[g.verb] || 0) + g.end_s - g.start_s);
+  $i("hLeg").innerHTML = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([v]) => `<span style="--c:${VC[v] || "#8A90A0"}">${esc(vb(v))}</span>`).join("");
+  $i("hNote").textContent = T(`Atomic layer: the ${segs.length} real action segments from the demo (labelled by one AI, reviewed by a second AI, not checked by a person). Click a block to jump the demo video there.`,
+    `原子动作层：Demo 里真实的 ${segs.length} 段动作（一个 AI 标注、另一个 AI 复核，未经人工校对）。点击色块，Demo 视频会跳到对应位置。`);
+  const g = segs.find((x) => x.id === 28);
+  if (g) $i("semChips").innerHTML = `<span class="v" style="--c:${VC[g.verb]}">${esc(vb(g.verb))}</span><span>${esc(fld(g, "object"))}</span><span>${esc(fld(g, "tool"))}</span><span>${esc(hd(g.hands))}</span><span>${f2(g.start_s)}–${f2(g.end_s)}</span>`;
+}
+Promise.all([fetch("segments_ep0.json").then((r) => r.json()), fetch("segments_ep0_en.json").then((r) => r.json()).catch(() => null)])
+  .then(([a, b]) => { S = a; SE = b; renderAI(); }).catch(() => {});
+$i("hAtom").addEventListener("click", (e) => {
+  const t = e.target.dataset ? e.target.dataset.t : null; if (t == null) return;
+  const v = $i("vid"); if (v) v.currentTime = +t + 0.05;
+  $i("demo").scrollIntoView({behavior: "smooth"});
+});
+document.addEventListener("click", (e) => { if (e.target.closest(".lang button")) setTimeout(renderAI, 0); });
+}
+
 </script>
 </body>
 </html>
