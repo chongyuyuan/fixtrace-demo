@@ -113,7 +113,7 @@ nav .links a:hover{color:#fff}
 .bv .cp{position:absolute;left:8px;top:8px;z-index:1;font-size:11px;background:rgba(14,16,20,.82);color:#fff;padding:2px 8px;border-radius:999px}
 .bv .cp.dm{color:#E0A100}
 .bv.demo{box-shadow:inset 0 0 0 1px rgba(224,161,0,.45)}
-.bv.kitcrop{background:#0E1014 url(img/kit.jpg) no-repeat;background-size:190%;background-position:6% 72%}
+.bv.kitcrop{background:#0E1014 url(img/kit.jpg) no-repeat;background-size:190%;background-position:4% 66%}
 .bvz{min-height:170px;border-radius:8px;background:var(--bg);border:1px solid var(--line);padding:12px;margin-bottom:4px;display:flex;flex-direction:column;gap:6px;font-size:12px;overflow:hidden}
 .bvz svg{width:100%;height:144px}
 .bvz .rh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
@@ -232,7 +232,7 @@ figure{margin:0}
 .ks h3{font-size:15px;color:#fff;margin-bottom:4px}
 .ks ul{margin:0;padding-left:16px;color:#A9AFBC;font-size:13px}
 .ks li{margin:2px 0}
-.streams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.streams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
 .streams>div{background:var(--k2);border:1px solid var(--k3);border-radius:8px;padding:12px}
 .streams b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
 .streams span{font-size:12px;color:#A9AFBC}
@@ -308,7 +308,7 @@ figure{margin:0}
 .cards3 .use{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px}
 .tagx{align-self:flex-start;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--soft);color:var(--accd)}
 .tagx.exp{background:rgba(224,161,0,.14);color:light-dark(#8a6300,#E0A100)}
-@media(max-width:1000px){.kit,.more,.ai3,.cards3{grid-template-columns:minmax(0,1fr)}.streams{grid-template-columns:repeat(3,minmax(0,1fr))}.story4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1000px){.kit,.more,.ai3,.cards3{grid-template-columns:minmax(0,1fr)}.streams{grid-template-columns:repeat(2,minmax(0,1fr))}.story4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pipe{grid-template-columns:minmax(0,1fr)}.arr{height:30px}.arr::before{left:50%;right:auto;top:4px;bottom:9px;width:2px;height:auto}.arr::after{left:calc(50% - 4px);right:auto;top:auto;bottom:5px;transform:rotate(135deg)}
   .hax,.hleg{margin-left:0}.hrow{grid-template-columns:minmax(0,1fr)}}
 
@@ -332,7 +332,7 @@ figure{margin:0}
     <div class="txt">
       <div class="lbl">修迹 Fixtrace · 机修现场的具身智能数据</div>
       <h1>把技师拧紧的每一颗螺栓，<br>变成 <em>机器人能学</em>的数据</h1>
-      <p class="lede">一套戴在技师身上的采集套件，在真实机修工位同步记录双目第一视角、头部 IMU、语音、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。</p>
+      <p class="lede">一套戴在技师身上的采集套件，在真实机修工位同步记录头部双目视角、双腕近景视频、头部 IMU、语音和异响、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。</p>
       <div class="cta"><a class="btn pri" href="#loop">看完整闭环 →</a><a class="btn" href="#demo">看真实数据 Demo</a></div>
     </div>
     <div class="stats" aria-label="下方 Demo 的实测结果">
@@ -364,29 +364,35 @@ figure{margin:0}
 <section class="band hero" id="kit">
   <div class="in">
     <div class="lbl">01 · 硬件 · 一体化穿戴采集套件</div>
-    <h2 style="color:#fff">一套设备，五路数据，一个时钟</h2>
-    <p class="lede">头上只放传感器，计算和电池放在腰包，腕带戴在丁腈手套里面，底座负责充电和上传。技师不用学新东西：长按开始，放回结束。</p>
+    <h2 style="color:#fff">一套设备，七路数据，一个时钟</h2>
+    <p class="lede">头上和手腕只放传感器，计算和电池放在腰包。腕部相机朝向手指，拍头部视角被挡住的地方；接触式传感器贴在零件上录异响。底座负责充电和上传。技师不用学新东西：长按开始，放回结束。</p>
     <span class="demo-note">概念设计 · 样机开发中 · 参数为设计目标</span>
     <div class="kit">
       <figure class="kitimg">
         <img src="img/kit.jpg" alt="采集套件概念图">
-        <button class="hs" data-k="0" style="left:25%;top:37%" aria-label="头戴单元">1</button>
-        <button class="hs" data-k="1" style="left:80%;top:33%" aria-label="腰包主机">2</button>
-        <button class="hs" data-k="2" style="left:17%;top:62%" aria-label="腕带">3</button>
-        <button class="hs" data-k="3" style="left:76%;top:74%" aria-label="底座">4</button>
+        <button class="hs" data-k="0" style="left:17%;top:30%" aria-label="头戴单元">1</button>
+        <button class="hs" data-k="1" style="left:56%;top:16%" aria-label="腰包主机">2</button>
+        <button class="hs" data-k="2" style="left:24%;top:67%" aria-label="腕带">3</button>
+        <button class="hs" data-k="3" style="left:81%;top:13%" aria-label="底座">4</button>
+        <button class="hs" data-k="4" style="left:66%;top:49%" aria-label="接触式异响传感器">5</button>
+        <button class="hs" data-k="5" style="left:73%;top:62%" aria-label="数显扭力转接头">6</button>
         <span class="cbadge">概念图 · AI 生成</span>
       </figure>
       <div class="kitspec">
         <div class="ks" data-k="0"><span class="n">1</span><div><h3>头戴单元</h3><ul><li>双目全局快门彩色相机 ×2，1920×1200，30–60 fps</li><li>鱼眼 120–150°，基线 6–8 cm</li><li>IMU 1 kHz，与相机同一个硬件时钟</li><li>双麦克风：技师解说和环境异响分轨</li><li>头上重量目标低于 200 g</li></ul></div></div>
-        <div class="ks" data-k="1"><span class="n">2</span><div><h3>腰包主机</h3><ul><li>主芯片硬件编码两路视频</li><li>同步单片机统一触发相机、打时间戳</li><li>无线接收腕带和扭力扳手</li><li>安全芯片逐段签名，防篡改</li><li>256 GB 存储，约 50 Wh 电池，撑一个班次</li></ul></div></div>
-        <div class="ks" data-k="2"><span class="n">3</span><div><h3>腕带</h3><ul><li>手腕 IMU，记录手腕转动</li><li>指尖压力片 ×3，记录接触时刻和握力</li><li>戴在丁腈手套里面，不影响手感</li></ul></div></div>
+        <div class="ks" data-k="1"><span class="n">2</span><div><h3>腰包主机</h3><ul><li>主芯片硬件编码四路视频：头部两路 + 双腕两路</li><li>同步单片机统一触发四台相机、打时间戳</li><li>无线接收腕带和扭力扳手</li><li>安全芯片逐段签名，防篡改</li><li>256 GB 存储，约 50 Wh 电池，撑一个班次</li></ul></div></div>
+        <div class="ks" data-k="2"><span class="n">3</span><div><h3>腕带 + 腕部相机</h3><ul><li>腕部全局快门广角相机，朝向手指和工件，60 fps</li><li>和头部相机同一个触发信号，可以一起三角化手指</li><li>手腕 IMU，记录手腕转动</li><li>指尖压力片 ×3，贴在丁腈手套里面，记录接触和握力</li></ul></div></div>
         <div class="ks" data-k="3"><span class="n">4</span><div><h3>充电底座</h3><ul><li>放回即充电</li><li>网线自动上传，校验通过后才删除本地</li><li>指示灯显示上传进度</li></ul></div></div>
+        <div class="ks" data-k="4"><span class="n">5</span><div><h3>接触式异响传感器</h3><ul><li>压电接触麦克风 ×2，磁吸贴在被修部件上</li><li>录结构传声：轴承、松动、摩擦和卡滞</li><li>和解说、环境声分轨，48 kHz，同一时钟</li></ul></div></div>
+        <div class="ks" data-k="5"><span class="n">6</span><div><h3>数显扭力转接头</h3><ul><li>装在扳手和套筒之间，记录扭矩和转角</li><li>读数和画面同一时钟，每次拧紧对应到一颗螺栓</li></ul></div></div>
       </div>
     </div>
     <div class="streams">
-      <div><b>双目视频</b><span>30–60 fps</span></div>
+      <div><b>头部双目视频</b><span>30–60 fps</span></div>
+      <div><b>双腕近景视频</b><span>60 fps</span></div>
       <div><b>头部 IMU</b><span>1 kHz</span></div>
-      <div><b>语音（双轨）</b><span>48 kHz</span></div>
+      <div><b>语音 + 环境声</b><span>48 kHz</span></div>
+      <div><b>接触式异响</b><span>48 kHz</span></div>
       <div><b>腕带 IMU + 指尖压力</b><span>≥200 Hz</span></div>
       <div><b>扭力扳手</b><span>扭矩 + 转角曲线</span></div>
       <div class="hi"><b>同步误差</b><span>目标低于 1 ms，每台出厂实测</span></div>
@@ -428,7 +434,7 @@ figure{margin:0}
         <div class="views" role="group" aria-label="视角">
           <button data-v="orbit" aria-pressed="true">斜后方</button><button data-v="top" aria-pressed="false">俯视</button><button data-v="side" aria-pressed="false">侧视</button><button data-v="ego" aria-pressed="false">第一人称</button>
         </div>
-        <div class="legend"><span style="--c:#00E08A">左手</span><span style="--c:#4FB3FF">右手</span><span style="--c:#FFFFFF">头（原点）</span><span style="--c:#555B66">地面网格 10 cm</span><span style="--c:rgba(255,255,255,.35)">半透明 = 补帧</span></div>
+        <div class="legend"><span style="--c:#00E08A">左手</span><span style="--c:#4FB3FF">右手</span><span style="--c:#FFFFFF">头（原点）</span><span style="--c:#555B66">地面网格 10 cm</span><span style="--c:#E0A100">腕部相机（示意位置）</span><span style="--c:rgba(255,255,255,.35)">半透明 = 补帧</span></div>
       </div>
     </div>
     <div class="imu" aria-label="IMU 实时曲线">
@@ -515,7 +521,7 @@ figure{margin:0}
     <div class="stl"><span class="s ok">已跑通</span><span class="s part">部分实现</span><span class="s plan">规划中</span></div>
     <div class="pipe">
       <div class="stg"><div class="sh"><span class="n">01</span><h3>采集</h3><span class="where">设备端</span></div>
-        <ul><li class="plan">硬件触发，两路相机同时曝光</li><li class="plan">统一时钟打时间戳，目标低于 1 ms</li><li class="plan">每 1 分钟切一段，出故障最多丢 1 分钟</li><li class="plan">安全芯片逐段签名，防篡改</li></ul>
+        <ul><li class="plan">硬件触发，四路相机同时曝光</li><li class="plan">统一时钟打时间戳，目标低于 1 ms</li><li class="plan">每 1 分钟切一段，出故障最多丢 1 分钟</li><li class="plan">安全芯片逐段签名，防篡改</li></ul>
         <div class="svc">腰包主机 · 本地 256 GB</div></div>
       <div class="arr" aria-hidden="true"></div>
       <div class="stg"><div class="sh"><span class="n">02</span><h3>上传</h3><span class="where">底座 → AWS</span></div>
@@ -638,6 +644,8 @@ const ZH_EN = {"为什么": "Why", "数据包": "Data bundle", "谁在用": "Who
 Object.assign(ZH_EN, {"扭矩 · N·m": "Torque · N·m", "示意：按动作段生成，不是测量值": "Illustration: generated from action segments, not measured", "音频 · 解说 + 异响": "Audio · narration + noises", "示意：本样本没有音频": "Illustration: this sample has no audio"});
 Object.assign(ZH_EN, {"商业闭环": "Business loop", "硬件": "Hardware", "数据": "Data", "用途": "Use", "概念图 · AI 生成": "Concept image · AI-generated", "修迹 Fixtrace · 机修现场的具身智能数据": "Fixtrace · Embodied-AI data from real mechanical repair", "把技师拧紧的每一颗螺栓，": "Turn every bolt a mechanic tightens", "机器人能学": "robots can learn from", "一套戴在技师身上的采集套件，在真实机修工位同步记录双目第一视角、头部 IMU、语音、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。": "A capture kit worn by the technician records, on one clock, stereo first-person video, head IMU, voice, 3D motion of both hands, fingertip pressure and tool torque in real repair bays. Back on the dock, data uploads to AWS, where a cloud pipeline segments, labels and checks it before delivery to embodied-AI companies and insurers.", "看完整闭环 →": "See the full loop →", "看真实数据 Demo": "See the real-data demo", "首屏人物和设备是 AI 生成的概念图，硬件仍在设计中。上面的数字来自下方 Demo 的计算结果；Demo 画面来自 Akuma London 公开样本（CC BY-NC 4.0），仅用于技术评估，不是我们自己采集的数据。": "The person and devices above are an AI-generated concept image; the hardware is still being designed. The figures come from the demo below, whose footage is Akuma London's public sample (CC BY-NC 4.0), used for technical evaluation only. It is not data we collected.", "从一套硬件，到一份买家愿意付钱的数据": "From one hardware kit to data a buyer will pay for", "技师戴上采集套件，照常干活，一键录制。": "The technician wears the kit, works as usual and records with one button.", "采集套件 · 门店使用": "Capture kit · in the shop", "多路数据同一时钟，AI 切分、标注、重建 3D 手部。": "Every stream on one clock; AI segments, labels and reconstructs 3D hands.", "真实数据 Demo · AI 处理": "Real-data demo · AI processing", "自动上传 AWS，处理、质检，按买家格式打包。": "Auto-upload to AWS, processing, QA, packaged in the buyer's format.", "数据链 · 数据包": "Data pipeline · data bundle", "机器人训练、保险理赔核验、门店培训和质检。": "Robot training, insurance claim verification, shop training and QA.", "三类买家": "Three kinds of buyers", "买家的新需求（任务类型、精度、格式）回到采集规格，驱动下一轮硬件和采集": "Buyers' new requirements (tasks, accuracy, formats) flow back into the capture spec and drive the next round of hardware and capture", "01 · 硬件 · 一体化穿戴采集套件": "01 · Hardware · Integrated wearable capture kit", "一套设备，五路数据，一个时钟": "One kit, five data streams, one clock", "头上只放传感器，计算和电池放在腰包，腕带戴在丁腈手套里面，底座负责充电和上传。技师不用学新东西：长按开始，放回结束。": "Only sensors on the head; compute and battery in a belt pack; wrist bands under the nitrile gloves; a dock for charging and upload. Nothing new to learn: hold to start, dock to finish.", "概念设计 · 样机开发中 · 参数为设计目标": "Concept design · prototype in development · specs are design targets", "头戴单元": "Head unit", "腰包主机": "Belt pack", "腕带": "Wrist bands", "底座": "Dock", "双目全局快门彩色相机 ×2，1920×1200，30–60 fps": "2 × global-shutter colour cameras, 1920×1200, 30–60 fps", "鱼眼 120–150°，基线 6–8 cm": "Fisheye 120–150°, 6–8 cm baseline", "IMU 1 kHz，与相机同一个硬件时钟": "1 kHz IMU on the cameras' hardware clock", "双麦克风：技师解说和环境异响分轨": "Two mics: narration and ambient noise on separate tracks", "头上重量目标低于 200 g": "Target weight on the head under 200 g", "主芯片硬件编码两路视频": "Main processor hardware-encodes both video streams", "同步单片机统一触发相机、打时间戳": "Sync microcontroller triggers the cameras and timestamps everything", "无线接收腕带和扭力扳手": "Wireless receiver for wrist bands and torque wrench", "安全芯片逐段签名，防篡改": "Secure chip signs every chunk against tampering", "256 GB 存储，约 50 Wh 电池，撑一个班次": "256 GB storage, ~50 Wh battery for a full shift", "手腕 IMU，记录手腕转动": "Wrist IMU for wrist rotation", "指尖压力片 ×3，记录接触时刻和握力": "3 fingertip pressure pads for contact timing and grip force", "戴在丁腈手套里面，不影响手感": "Worn under nitrile gloves, without changing the feel", "充电底座": "Charging dock", "放回即充电": "Charges as soon as it's docked", "网线自动上传，校验通过后才删除本地": "Auto-upload over Ethernet; local copy deleted only after verification", "指示灯显示上传进度": "Light shows upload progress", "双目视频": "Stereo video", "头部 IMU": "Head IMU", "语音（双轨）": "Audio (2 tracks)", "腕带 IMU + 指尖压力": "Wrist IMU + fingertip pressure", "扭力扳手": "Torque wrench", "扭矩 + 转角曲线": "Torque + angle curves", "同步误差": "Sync error", "目标低于 1 ms，每台出厂实测": "Target under 1 ms, measured on every unit", "01 · 硬件 · 在门店里怎么用": "01 · Hardware · In the shop", "技师照常干活，数据自己跑": "Technicians just work; the data takes care of itself", "从墙上的底座取下": "Take it off the wall dock", "设备满电，时钟已和底座对齐。": "Fully charged, clock already synced to the dock.", "长按 2 秒开始": "Hold 2 s to start", "震动一下、灯变绿，开始录制。": "A buzz and a green light: recording.", "看一眼工单二维码": "Glance at the work-order QR code", "录像自动绑定到这张工单的维修项目。": "The recording links itself to that job on the work order.", "下班放回底座": "Dock it at the end of the shift", "自动充电、上传，云端校验通过后清空本地。": "Charges and uploads; local storage clears once the cloud verifies it.", "语音 · 解说 + 异响": "Audio · narration + noises", "示意 · 本样本没有音频": "Illustration · no audio in this sample", "自采套件双麦分轨录制，语音识别后按时间对齐到动作段。": "Our kit records two mic tracks; transcripts are time-aligned to action segments.", "扭矩 · 扭矩 + 转角曲线": "Torque · torque + angle curves", "示意 · 本样本没有扭矩": "Illustration · no torque in this sample", "数据记录型扭力扳手按同一时钟写入，每条读数对应到一颗螺栓。": "A data-logging torque wrench writes on the same clock; each reading maps to one bolt.", "02 · 数据 · AI 处理": "02 · Data · AI processing", "AI 把原始数据变成有结构的标签": "AI turns raw streams into structured labels", "语义标注、三层动作切分、语音识别和 3D 手部重建，全部对齐到同一条时间轴。下面的画面、标签和切分来自 Demo 样本的真实计算；语音部分样本里没有，只是示意。": "Semantic labels, three-level action segmentation, speech recognition and 3D hand reconstruction all share one timeline. The frame, labels and segments below are real results on the demo sample; the sample has no audio, so the speech part is an illustration.", "语义标注": "Semantic labels", "已跑通": "Working", "每段动作标注动词、对象、工具和用手情况。": "Each action gets a verb, object, tool and which hands.", "语音识别": "Speech recognition", "规划中": "Planned", "“先把这颗卡扣撬松，别硬拉。”": "“Pry this clip loose first, don't yank it.”", "技师解说": "Technician narration", "时间戳对齐": "Timestamp-aligned", "示意": "Illustration", "解说和异响分轨转写，每句话带时间戳，挂到对应的动作段上。": "Narration and noises are transcribed per track; each sentence is timestamped and attached to its action segment.", "3D 手部重建": "3D hand reconstruction", "每只手 21 个关键点，米制 3D 坐标": "21 keypoints per hand, metric 3D", "逐帧三角化，缺帧补全单独标记": "Per-frame triangulation; gap-filled frames flagged", "在 Demo 里看 3D →": "See it in 3D in the demo →", "双目三角化得到真实距离，IMU 把手的位置换算到以头为中心的坐标系。": "Stereo triangulation gives true distances; the IMU puts hand positions in a head-centred frame.", "任务 / 子任务 / 原子动作": "Task / subtask / atomic action", "部分实现": "Partial", "任务": "Task", "子任务": "Subtask", "原子动作": "Atomic", "03 · 交付 · 基于 AWS 的数据链": "03 · Delivery · Data pipeline on AWS", "从工位到买家：采集、上传、处理、交付": "From repair bay to buyer: capture, upload, process, deliver", "每条数据都能追溯回原始画面、读数和处理步骤。下面如实标出每一步的进度。": "Every record traces back to its raw footage, readings and processing steps. Progress on each step is shown as it really stands.", "设备端": "On device", "硬件触发，两路相机同时曝光": "Hardware trigger: both cameras expose together", "统一时钟打时间戳，目标低于 1 ms": "One clock for timestamps, target under 1 ms", "每 1 分钟切一段，出故障最多丢 1 分钟": "1-minute chunks: a failure loses at most a minute", "腰包主机 · 本地 256 GB": "Belt pack · 256 GB local", "上传": "Upload", "底座 → AWS": "Dock → AWS", "设备证书登录，不在设备里存密码": "Device certificate auth, no passwords stored", "分块上传，断点续传": "Multipart, resumable upload", "云端校验签名，通过后才删除本地": "Cloud verifies signatures before local deletion", "处理": "Process", "云端流水线": "Cloud pipeline", "双目去畸变 + 3D 手部重建": "Stereo rectification + 3D hand reconstruction", "缺帧补全，补出来的帧单独标记": "Gap filling, with filled frames flagged", "IMU 头部姿态": "IMU head pose", "原子动作切分 + 语义标注，另一个 AI 独立复核": "Atomic segmentation + semantic labels, reviewed by a second AI", "工具识别": "Tool recognition", "多层质检": "Multi-level QA", "人脸和车牌脱敏": "Face and licence-plate blurring", "买家": "Buyer", "逐帧 JSON": "Per-frame JSON", "LeRobot、MCAP 格式": "LeRobot and MCAP formats", "按买家定制的数据包": "Buyer-specific bundles", "带签名的维修证据报告": "Signed repair-evidence reports", "「已跑通」指在本地对 Demo 样本跑通，还没有部署到 AWS；卡片底部的 AWS 服务是规划中的架构。": "“Working” means it runs locally on the demo sample; it is not yet deployed on AWS. The AWS services on each card are the planned architecture.", "04 · 用途 · 谁需要这些数据": "04 · Use · Who needs this data", "三类买家，三种用法": "Three buyers, three uses", "主要买家": "Primary buyer", "具身智能 / 机器人公司": "Embodied AI / robotics companies", "灵巧手和双臂机器人学机修操作：拧、拆、对位、用力。需要真实场景里带 3D 手部动作和力的示范。": "Dexterous and bimanual robots learning mechanical work: turning, removing, aligning, applying force. They need real-world demonstrations with 3D hand motion and force.", "关键数据：双手 3D 动作、指尖压力、扭矩曲线、原子动作标签 · 交付格式：LeRobot / MCAP": "Key data: 3D hand motion, fingertip pressure, torque curves, atomic action labels · formats: LeRobot / MCAP", "探索中": "Exploring", "保险公司": "Insurers", "核验理赔维修有没有做到位：该拧的螺栓是否按规范拧紧，维修前后状态如何，数据有没有被改过。": "Verifying claim repairs were done properly: bolts torqued to spec, condition before and after, and records that haven't been altered.", "关键数据：逐颗扭矩、维修前后画面、设备签名和时间戳": "Key data: per-bolt torque, before/after footage, device signatures and timestamps", "新技师培训、作业标准化、质检抽查，需要把好技师的操作拆成步骤。": "Training new technicians, standardising work and spot-checking quality means breaking good technicians' work into steps.", "关键数据：动作分段、步骤时长、扭矩达标率": "Key data: action segments, step durations, torque pass rate", "目前还没有签约客户，以上是我们判断的目标买家。": "We have no signed customers yet; these are the buyers we are targeting.", "为什么是机修": "Why mechanical repair", "机器人缺的不是视频，是带力和结果的视频": "Robots don't lack video. They lack video with force and outcomes", "螺栓拧到了多少扭矩、修完有没有返修，公开视频里都没有。机器人要学的是「做到位」，不只是「做过」。": "How much torque a bolt got, or whether the car came back, is never in public video. Robots need to learn to do the job right, not just to have done it.", "公开报道里，国内双目第一视角分包约每小时 ¥40–50，海外平台每个合格小时约 $12–20，并且还在下降。只卖画面，很难长期有溢价。": "Public reports put stereo first-person subcontracting in China at about ¥40–50 an hour, and overseas platforms at about $12–20 per accepted hour, and prices are still falling. Footage alone is hard to sell at a premium for long.", "逐颗螺栓的扭矩和转角曲线、指尖接触和握力、技师口述、维修结果和返修记录，按同一时钟对齐，再加上门店现场的采集准入，这些是别人很难补齐的部分。": "Per-bolt torque and angle curves, fingertip contact and grip, technician narration, repair outcomes and comebacks, aligned on one clock, plus on-site access in shops: the parts others find hard to fill in.", "02 · 数据 · 真实数据样例": "02 · Data · Real-data sample", "戴上之后输出什么：一段 12 分钟的拆车头作业": "What the kit outputs: a 12-minute front-end teardown", "02 · 数据 · 动作分段（仅凭画面）": "02 · Data · Action segments (from video only)", "03 · 交付 · 数据包": "03 · Delivery · Data bundle", "数据链": "Data pipeline", "AI 处理": "AI processing", "© 2026 修迹 Fixtrace（暂定名）· 原型演示，2026-12-13": "© 2026 Fixtrace (working name) · prototype demo, 2026-12-13", "首屏、硬件和门店场景图为 AI 生成的概念图，不是实物照片；硬件仍在设计中，参数为设计目标。": "The hero, hardware and shop images are AI-generated concepts, not photos; the hardware is still being designed and specs are design targets.", "采集套件概念图": "Capture kit concept image", "操作分镜概念图": "Storyboard concept image", "Demo 画面：拧松散热器和框架的连接螺栓": "Demo frame: loosening the radiator-to-carrier bolts", "下方 Demo 的实测结果": "Measured results from the demo below"});
 Object.assign(ZH_EN, {"维修证据报告": "Repair-evidence report", "左前轮螺栓 ×5": "Front-left wheel bolts ×5", "✓ 扭矩达标": "✓ Torque in spec", "卡钳支架螺栓 ×2": "Caliper bracket bolts ×2", "维修前 / 后画面": "Before / after footage", "已附": "Attached", "设备签名": "Device signature", "✓ 校验通过": "✓ Verified", "标准作业：更换刹车片": "Standard job: brake pad replacement", "拆轮胎": "Remove wheel", "拆卡钳": "Remove caliper", "更换刹车片": "Replace pads", "扭矩紧固": "Torque to spec", "复检": "Final check"});
+Object.assign(ZH_EN, {"一套戴在技师身上的采集套件，在真实机修工位同步记录头部双目视角、双腕近景视频、头部 IMU、语音和异响、双手 3D 动作、指尖压力和工具扭矩。数据放回底座后自动上传 AWS，经云端流水线切分、标注和质检，交付给具身智能公司和保险公司。": "A capture kit worn by the technician records, on one clock, stereo head video, close-up video from both wrists, head IMU, voice and noises, 3D motion of both hands, fingertip pressure and tool torque in real repair bays. Back on the dock, data uploads to AWS, where a cloud pipeline segments, labels and checks it before delivery to embodied-AI companies and insurers.", "一套设备，七路数据，一个时钟": "One kit, seven data streams, one clock", "头上和手腕只放传感器，计算和电池放在腰包。腕部相机朝向手指，拍头部视角被挡住的地方；接触式传感器贴在零件上录异响。底座负责充电和上传。技师不用学新东西：长按开始，放回结束。": "Only sensors on the head and wrists; compute and battery in a belt pack. Wrist cameras face the fingers and see what the head view misses; contact sensors on the part record noises. A dock handles charging and upload. Nothing new to learn: hold to start, dock to finish.", "主芯片硬件编码四路视频：头部两路 + 双腕两路": "Main processor hardware-encodes four video streams: two head, two wrist", "同步单片机统一触发四台相机、打时间戳": "Sync microcontroller triggers all four cameras and timestamps everything", "腕带 + 腕部相机": "Wrist bands + wrist cameras", "腕部全局快门广角相机，朝向手指和工件，60 fps": "Global-shutter wide-angle wrist camera facing the fingers and part, 60 fps", "和头部相机同一个触发信号，可以一起三角化手指": "Same trigger as the head cameras, so fingers can be triangulated across views", "指尖压力片 ×3，贴在丁腈手套里面，记录接触和握力": "3 fingertip pressure pads under the nitrile glove for contact and grip", "接触式异响传感器": "Contact noise sensors", "压电接触麦克风 ×2，磁吸贴在被修部件上": "2 piezo contact mics, magnetically attached to the part being repaired", "录结构传声：轴承、松动、摩擦和卡滞": "Record structure-borne sound: bearings, looseness, rubbing, binding", "和解说、环境声分轨，48 kHz，同一时钟": "Separate track from narration and ambient sound, 48 kHz, same clock", "头部双目视频": "Head stereo video", "双腕近景视频": "Wrist close-up video", "语音 + 环境声": "Voice + ambient", "接触式异响": "Contact noise", "硬件触发，四路相机同时曝光": "Hardware trigger: all four cameras expose together", "腕部相机（示意位置）": "Wrist camera (illustrative placement)"});
+Object.assign(ZH_EN, {"数显扭力转接头": "Digital torque adapter", "装在扳手和套筒之间，记录扭矩和转角": "Fits between wrench and socket; logs torque and angle", "读数和画面同一时钟，每次拧紧对应到一颗螺栓": "Readings share the video clock; each tightening maps to one bolt"});
 let LANG = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("fx_lang") || "en") === "zh" ? "zh" : "en";
 const T = (en, zh) => LANG === "en" ? en : zh;
 const I18N_ATTRS = ["title", "aria-label", "alt"];
@@ -744,7 +752,15 @@ function mkHand(c) {
   shadow.rotation.x = -Math.PI / 2;
   const trail = mkTrail(.95), tip = mkTrail(.5);
   [joints, bones, palm, shadow, trail, tip].forEach((o) => { o.frustumCulled = false; g.add(o); });
-  return {g, col, jm, bm, joints, bones, palm, shadow, trail, tip};
+  // wrist camera (illustrative placement): body at the wrist, view cone toward the knuckles
+  const wc = new THREE.Group(); g.add(wc);
+  wc.add(new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.016, 0.012), new THREE.MeshStandardMaterial({color: 0x1A1D23, roughness: .5, metalness: .3})));
+  const wl = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 8, 8), new THREE.MeshBasicMaterial({color: 0x00E08A})); wl.position.set(0.008, 0, 0.0065); wc.add(wl);
+  const cg = new THREE.ConeGeometry(0.06, 0.1, 4, 1, true); cg.rotateX(Math.PI); cg.translate(0, 0.058, 0);
+  const wf = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({color: 0xE0A100, transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false}));
+  const we = new THREE.LineSegments(new THREE.EdgesGeometry(cg), new THREE.LineBasicMaterial({color: 0xE0A100, transparent: true, opacity: .25}));
+  wc.add(wf, we);
+  return {g, col, jm, bm, joints, bones, palm, shadow, trail, tip, wc};
 }
 const H = {L: mkHand(COL.L), R: mkHand(COL.R)};
 let VIEW = "orbit", followInit = false;
@@ -782,7 +798,7 @@ function fadeLine(line, pts, col) {
 }
 function updateHand(s, f, k) {
   const h = H[s], a = hand3(f, s);
-  h.joints.visible = h.bones.visible = h.palm.visible = h.shadow.visible = !!a;
+  h.joints.visible = h.bones.visible = h.palm.visible = h.shadow.visible = h.wc.visible = !!a;
   if (a) {
     const op = srcOf(f, s) === 2 ? 0.3 : 1;
     h.jm.opacity = op; h.bm.opacity = 0.9 * op; h.palm.material.opacity = 0.16 * op; h.shadow.material.opacity = 0.2 * op;
@@ -799,6 +815,7 @@ function updateHand(s, f, k) {
     PALM.forEach((t, j) => t.forEach((i, m) => { const o = (j * 3 + m) * 3; pa[o] = P[i].x; pa[o + 1] = P[i].y; pa[o + 2] = P[i].z; }));
     h.palm.geometry.attributes.position.needsUpdate = true;
     h.shadow.position.set(P[0].x, floorY + 0.001, P[0].z);
+    _d.subVectors(P[9], P[0]).normalize(); h.wc.position.copy(P[0]).addScaledVector(_d, -0.02); h.wc.quaternion.setFromUnitVectors(UP, _d);
   }
   const n = trailSec * 10, Wr = [], Tp = [];
   for (let j = Math.max(0, k - n); j <= k; j++) { const q = hand3(FR[j], s); if (q) { Wr.push(P3(q, 0)); Tp.push(P3(q, 8)); } }
@@ -1124,12 +1141,12 @@ const CHf = () => [
   {c: "#00E08A", n: ["Stereo first-person video", "双目第一视角"], st: "ok", sl: ["In sample", "样本已有"], p: ["Two 1920×1080 30 fps global-shutter fisheye cameras, ~6.2 cm baseline, calibrated per headset. Rectified, they can be triangulated.", "两路 1920×1080 30fps 全局快门鱼眼，基线约 6.2 cm，每台头显有独立标定。去畸变后可以三角化。"]},
   {c: "#4FB3FF", n: ["IMU head pose + relative hand position", "IMU 头部姿态 + 手部相对位置"], st: "calc", sl: ["IMU in sample · position computed", "IMU 已有 · 位置为计算结果"], p: ["IMU on the same hardware clock as the cameras. Gyro integration with gravity correction gives head pitch and roll; hand coordinates are expressed in a head-centred, gravity-down frame.", "IMU 与摄像头同一硬件时钟。我们用陀螺仪积分加重力校正算出头的俯仰和侧倾，把手的坐标换到以头为中心、重力向下的坐标系。"]},
   {c: "#4FB3FF", n: ["3D hand tracks", "3D 手部轨迹"], st: "calc", sl: ["Computed", "计算结果"], p: ["21 keypoints detected in each view, matched along rectified rows and triangulated into metric 3D, at 10 fps. The 3D view above shows this data.", "左右目各检测 21 个关键点，按校正后的行配对、三角化，得到每个关键点的米制 3D 坐标，10 fps。上方 3D 视图就是这份数据。"]},
-  {c: "#E0A100", n: ["Audio: noises + technician narration", "声音：异响 + 技师解说"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["This sample has no audio. In our capture, a lapel mic records narration and an ambient mic records noises; transcripts are time-aligned.", "这份样本不带音频。自采时用领夹麦录解说、环境麦录异响，转写后按时间对齐。"],
+  {c: "#E0A100", n: ["Audio: noises + technician narration", "声音：异响 + 技师解说"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["This sample has no audio. In our capture, a lapel mic records narration, an ambient mic records the bay, and contact mics on the part record structure-borne noise; transcripts are time-aligned.", "这份样本不带音频。自采时用领夹麦录解说、环境麦录现场声，接触式麦克风贴在部件上录结构传声，转写后按时间对齐。"],
    code: `{"t": 12.4, "speaker": "tech",\n "text": "<span class=demo>${T("Pry this clip loose first, don't yank it", "先把这颗卡扣撬松，别硬拉")}</span>",\n "events": [{"t": 15.1, "type": "<span class=demo>clip_release</span>"}]}`},
   {c: "#E0A100", n: ["True tool identity + readings", "工具真实身份 + 读数"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["Bluetooth or RFID tags on tools log pick-up and put-down; torque-wrench and multimeter readings are written on the same clock, giving ground truth for tool recognition.", "工具贴蓝牙或 RFID 标签，记录拿起和放下的时刻；扭力扳手和万用表读数按同一时钟写入，给工具识别提供真值。"],
    code: `{"t": 31.0, "tool_id": "<span class=demo>TW-02</span>",\n "type": "torque_wrench",\n "torque_nm": <span class=demo>34.2</span>, "angle_deg": <span class=demo>0</span>,\n "hand": "R"}`},
-  {c: "#E0A100", n: ["Wrist bands: wrist IMU + fingertip pressure", "腕带：手腕 IMU + 指尖压力"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["Worn under the nitrile glove: the wrist IMU logs wrist rotation and the fingertip pads log contact and grip force, on the same clock as the cameras. Vehicle diagnostics are optional context, read once before and after the job.", "戴在丁腈手套里面：手腕 IMU 记录转动，指尖压力片记录接触时刻和握力，和相机同一个时钟。车辆诊断数据只作为背景，作业前后各读一次。"],
-   code: `{"t": 31.02, "hand": "R",\n "wrist_gyro": [<span class=demo>0.1, -2.4, 0.3</span>],\n "tip_kpa": [<span class=demo>38, 52, 11</span>]}`},
+  {c: "#E0A100", n: ["Wrist bands: wrist camera + IMU + fingertip pressure", "腕带：腕部相机 + IMU + 指尖压力"], st: "need", sl: ["Not in sample · to capture", "样本没有 · 需采集"], p: ["A wide-angle wrist camera faces the fingers and sees the bolts, clips and connectors the head view loses behind the hand; it shares the head cameras' trigger. The wrist IMU logs rotation, and fingertip pads under the nitrile glove log contact and grip force. Vehicle diagnostics are optional context, read once before and after the job.", "腕部广角相机朝向手指，拍到头部视角被手挡住的螺栓、卡扣和接头，和头部相机共用触发信号。手腕 IMU 记录转动，贴在丁腈手套里面的指尖压力片记录接触时刻和握力。车辆诊断数据只作为背景，作业前后各读一次。"],
+   code: `{"t": 31.02, "hand": "R",\n "wrist_cam_frame": <span class=demo>1862</span>,\n "wrist_gyro": [<span class=demo>0.1, -2.4, 0.3</span>],\n "tip_kpa": [<span class=demo>38, 52, 11</span>]}`},
 ];
 /* small visual on top of each bundle card: real data where we have it, otherwise marked */
 const cp = (t, cls = "") => `<span class="cp ${cls}">${t}</span>`;
